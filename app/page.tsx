@@ -1,4 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function Home() {
   return (
@@ -33,6 +42,26 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+          <Link
+            href="/case-studies/tiger"
+            className="group block w-full max-w-md rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Card size="sm" className="transition-colors group-hover:bg-muted">
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
+                  Case study: Tiger
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+                  />
+                </CardTitle>
+                <CardDescription>
+                  How this site goes from a prompt to a live Netlify Deploy
+                  Preview through a custom MCP server.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
