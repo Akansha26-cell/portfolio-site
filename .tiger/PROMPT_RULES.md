@@ -9,5 +9,5 @@ When asked to create or modify a prototype on this repository (`portfolio-site`)
 5. **Open a Pull Request:** After committing changes to the `proto/*` branch, open a PR summarizing:
    - What changed (bullet list)
    - Which tokens or components were touched
-   - Any design trade-offs to review in the Vercel Preview URL
+   - Any design trade-offs to review in the Netlify Deploy Preview URL
 6. **Wait for Approval:** Never call `merge_prototype()` until the user explicitly confirms they reviewed the preview and wants to merge to `main`.
