@@ -34,7 +34,7 @@ export default function Home() {
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">
               Half <span className="text-indigo-600">product designer</span>.
               Half <span className="text-amber-600">workflow builder</span> and
-              about tea &amp; cats.
+              all about tea &amp; cats 🐾
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
               I craft intuitive SaaS experiences and automate the messy parts
