@@ -1,65 +1,140 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+
+const work = [
+  {
+    href: "/case-studies/tiger",
+    title: "Tiger MCP",
+    // Max 15 words.
+    intro:
+      "An AI tool that turns a written idea into a clickable product screen in minutes.",
+    icon: "/images/tiger/tiger-icon.svg",
+    tags: ["AI prototyping", "Design systems", "Workflow automation"],
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="flex-1 bg-white text-slate-900">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-amber-50 via-white to-white"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Hi, I&apos;m Akansha — Design Engineer
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr]">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p className="text-lg font-medium text-amber-700">
+              Hey I am Akansha!
+            </p>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">
+              Half <span className="text-indigo-600">product designer</span>.
+              Half <span className="text-amber-600">workflow builder</span> and
+              all about tea &amp; cats 🐾
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+              I craft intuitive SaaS experiences and automate the messy parts
+              between design and production with a cup of tea in my hand and my
+              cats on the desk.
+            </p>
+          </div>
+
+          <div className="animate-in fade-in zoom-in-95 duration-700">
+            <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl shadow-2xl shadow-amber-900/15 ring-1 ring-amber-900/10 lg:max-w-md">
+              <Image
+                src="/images/akansha-caricature.jpg"
+                width={1200}
+                height={1600}
+                alt="Illustrated caricature of Akansha smiling and holding a cup of tea"
+                sizes="(min-width: 1024px) 448px, 384px"
+                preload
+                className="h-auto w-full"
+              />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* Recent work */}
+      <section
+        id="work"
+        aria-labelledby="work-heading"
+        className="border-t border-slate-200 bg-slate-50"
+      >
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+          <h2
+            id="work-heading"
+            className="text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Recent Work
+          </h2>
+
+          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {work.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                >
+                  <Card className="h-full bg-white transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-indigo-200">
+                    <CardContent className="flex h-full flex-col gap-5 py-2">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="flex size-14 items-center justify-center rounded-xl bg-amber-50 ring-1 ring-amber-200">
+                          <Image
+                            src={item.icon}
+                            width={128}
+                            height={128}
+                            alt=""
+                            unoptimized
+                            className="size-10"
+                          />
+                        </span>
+                        <Badge
+                          variant="outline"
+                          className="border-amber-200 bg-amber-50 text-amber-800"
+                        >
+                          Case study
+                        </Badge>
+                      </div>
+
+                      <div>
+                        <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-base leading-relaxed text-slate-600">
+                          {item.intro}
+                        </p>
+                      </div>
+
+                      <ul className="flex flex-wrap gap-2" aria-label="Topics">
+                        {item.tags.map((tag) => (
+                          <li key={tag}>
+                            <Badge variant="outline" className="bg-white">
+                              {tag}
+                            </Badge>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <span className="mt-auto inline-flex items-center gap-1.5 text-base font-medium text-indigo-600">
+                        Read case study
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="size-4 transition-transform group-hover:translate-x-0.5"
+                        />
+                      </span>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
