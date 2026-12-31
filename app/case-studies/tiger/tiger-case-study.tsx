@@ -205,7 +205,7 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`scroll-mt-8 border-t border-slate-200 ${className}`}
+      className={`scroll-mt-24 border-t border-slate-200 ${className}`}
     >
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <motion.div {...reveal()} className="max-w-3xl">
@@ -732,7 +732,7 @@ export function TigerCaseStudy({
             <motion.div {...reveal()}>
               <h3
                 id="under-the-hood"
-                className="scroll-mt-8 text-xl font-semibold tracking-tight text-slate-900 md:text-2xl"
+                className="scroll-mt-24 text-xl font-semibold tracking-tight text-slate-900 md:text-2xl"
               >
                 Under the hood: two repos and a preview link
               </h3>
@@ -822,7 +822,7 @@ export function TigerCaseStudy({
           >
             <TabsList
               aria-label="Design decisions"
-              className="w-full shrink-0 items-stretch justify-start gap-1 self-start p-1.5 md:sticky md:top-8 md:w-64"
+              className="w-full shrink-0 items-stretch justify-start gap-1 self-start p-1.5 md:sticky md:top-24 md:w-64"
             >
               {decisionTabs.map((tab) => (
                 <TabsTrigger
