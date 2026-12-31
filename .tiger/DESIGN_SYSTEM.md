@@ -4,9 +4,10 @@
 Modern, high-craft SaaS / Design Engineer portfolio (inspired by Linear, Vercel, and Stripe Docs). Clean, generous whitespace, strong visual hierarchy, crisp borders, subtle shadows, and purposeful color accents.
 
 ## Typography
-- **Headings & UI Copy:** Crisp geometric sans-serif (`Inter`, `Geist`, or system sans) with tight tracking (`tracking-tight`) on headings.
+- **Font family:** `Roboto` for all headings, UI copy and body text, loaded with `next/font/google` in `app/layout.tsx` and exposed as `--font-roboto` (mapped to `font-sans` in `app/globals.css`). Fall back to system sans; never a serif.
+- **Headings & UI Copy:** `Roboto` with tight tracking (`tracking-tight`) on headings.
 - **Body Text:** Minimum `text-base` (16px) with `leading-relaxed` for readability. Card descriptions minimum `text-sm` (14px).
-- **Monospace:** Strictly reserved for code snippets, branch names (`proto/*`), file paths, and MCP tool names.
+- **Monospace:** `Geist Mono` (`font-mono`), strictly reserved for code snippets, branch names (`proto/*`), file paths, and MCP tool names.
 
 ## Color Palette & Semantics
 - **Neutral Base:** Clean slate scale (`slate-50` / `white` surfaces, `slate-200` borders, `slate-900` headings, `slate-600` body). Dark slate (`slate-950`) for hero media containers and code blocks.

@@ -9,17 +9,11 @@ import {
   BadgeCheck,
   CalendarDays,
   Code,
-  FileText,
   FlaskConical,
-  GitBranch,
-  GitPullRequest,
-  Globe,
-  Hammer,
   Handshake,
   MessagesSquare,
   Play,
   Presentation,
-  RefreshCw,
   Rocket,
   Sparkles,
   Timer,
@@ -54,7 +48,6 @@ import {
 
 const tigerBadge = "border-amber-200 bg-amber-50 text-amber-800";
 const indigoChip = "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200";
-const amberChip = "bg-amber-50 text-amber-800 ring-1 ring-amber-200";
 const emeraldChip = "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200";
 
 const reveal = (delay = 0) => ({
@@ -65,6 +58,14 @@ const reveal = (delay = 0) => ({
 });
 
 const CONTENT_SIZES = "(min-width: 1152px) 1056px, 100vw";
+
+// Product-flow diagram. Swap to "/images/tiger/tiger-flow.png" (and its real
+// width/height) once the revamped diagram is added to public/images/tiger.
+const FLOW_IMAGE = {
+  src: "/images/tiger/chart-beced01f8e3b8c42.png",
+  width: 1344,
+  height: 524,
+};
 
 /* ------------------------------------------------------------------ */
 /* Content (verbatim from "Tiger MCP case study – V2 final.md")        */
@@ -136,39 +137,6 @@ const goals = [
   "Validate with customers while changing direction is still cheap.",
   "Let customer-facing teams demo a feature before it ships.",
   "Give engineers a working reference instead of a static file.",
-];
-
-const pipelineSteps: { icon: LucideIcon; label: string; body: string }[] = [
-  {
-    icon: FileText,
-    label: "Brief",
-    body: "someone describes an idea to Claude. The tool asks a few questions and writes the brief.",
-  },
-  {
-    icon: GitBranch,
-    label: "Branch",
-    body: "it creates a new GitHub branch in the product copy.",
-  },
-  {
-    icon: Hammer,
-    label: "Build",
-    body: "it reads the design guides and components, writes the screen and runs automated checks.",
-  },
-  {
-    icon: GitPullRequest,
-    label: "Pull request",
-    body: "the changes open as a pull request, so every prototype can be reviewed.",
-  },
-  {
-    icon: Globe,
-    label: "Preview",
-    body: "netlify, a hosting service, turns the pull request into a live link to share.",
-  },
-  {
-    icon: RefreshCw,
-    label: "Change",
-    body: "each follow-up request updates the same branch and the same link.",
-  },
 ];
 
 const outcomes: { icon: LucideIcon; goal: string; result: string }[] = [
@@ -571,11 +539,11 @@ export function TigerCaseStudy({
           </ol>
         </Section>
 
-        {/* Idea */}
+        {/* The Idea & Architecture (merged "The Idea" + "Under the hood") */}
         <Section
-          id="idea"
-          eyebrow="The Idea"
-          title="The idea: describe it, and see it in the real product"
+          id="how-it-works"
+          eyebrow="The Idea & Architecture"
+          title="How it works: from a sentence to a live product screen"
           className="bg-slate-50"
         >
           <motion.blockquote
@@ -593,10 +561,11 @@ export function TigerCaseStudy({
             </p>
           </motion.blockquote>
 
+          {/* First visual: product flow */}
           <Figure
-            src="/images/tiger/chart-beced01f8e3b8c42.png"
-            width={1344}
-            height={524}
+            src={FLOW_IMAGE.src}
+            width={FLOW_IMAGE.width}
+            height={FLOW_IMAGE.height}
             alt="Diagram: From a sentence to a clickable product screen (how Tiger MCP works · 6 steps)"
             caption="How Tiger MCP works · 6 steps"
             textVersion={
@@ -613,72 +582,26 @@ export function TigerCaseStudy({
               />
             }
           />
-        </Section>
 
-        {/* Under the hood */}
-        <section
-          id="under-the-hood"
-          aria-labelledby="under-the-hood-heading"
-          className="scroll-mt-8 border-t border-slate-200 bg-white"
-        >
-          <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-            <motion.div {...reveal()} className="max-w-3xl">
-              <Badge variant="outline" className={tigerBadge}>
-                Under the hood
-              </Badge>
+          {/* Technical bridge + pipeline visual */}
+          <div className="mt-16 border-t border-slate-200 pt-10">
+            <motion.div {...reveal()}>
               <h3
-                id="under-the-hood-heading"
-                className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl"
+                id="under-the-hood"
+                className="scroll-mt-8 text-xl font-semibold tracking-tight text-slate-900 md:text-2xl"
               >
                 Under the hood: two repos and a preview link
               </h3>
+              <Prose className="mt-3">
+                <p>
+                  One repo holds the tool. The other holds a copy of our
+                  product, so prototypes never touch the live one.
+                </p>
+              </Prose>
             </motion.div>
-            <Prose className="mt-6">
-              <p>
-                One repo holds the tool. The other holds a copy of our product,
-                so prototypes never touch the live one.
-              </p>
-            </Prose>
 
-            <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {pipelineSteps.map((step, index) => (
-                <motion.li key={step.label} {...reveal(index * 0.05)}>
-                  <Card className="h-full transition-shadow hover:shadow-md hover:ring-indigo-200">
-                    <CardHeader className="gap-3">
-                      <div className="flex items-center gap-3">
-                        <IconChip
-                          icon={step.icon}
-                          tone={
-                            index === 4
-                              ? emeraldChip
-                              : index === 1 || index === 3
-                                ? amberChip
-                                : indigoChip
-                          }
-                        />
-                        <span className="font-mono text-xs text-slate-500">
-                          Step {index + 1}
-                        </span>
-                      </div>
-                      <CardDescription>
-                        <p className="text-base leading-relaxed text-slate-600">
-                          <strong className="font-semibold text-slate-900">
-                            {step.label}:
-                          </strong>{" "}
-                          {step.body}
-                        </p>
-                      </CardDescription>
-                    </CardHeader>
-                  </Card>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-
-          {/* Pipeline diagram, right below "Under the hood" */}
-          <div className="px-6 pb-16 md:pb-20">
-            <motion.figure {...reveal()} className="mx-auto max-w-5xl">
-              <div className="w-full max-w-5xl mx-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <motion.figure {...reveal()} className="mt-8">
+              <div className="w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div
                   className="overflow-x-auto"
                   tabIndex={0}
@@ -689,7 +612,7 @@ export function TigerCaseStudy({
                     width={2567}
                     height={715}
                     alt="Tiger Prototyping Pipeline: Claude Desktop to Tiger MCP Server to Balto repo to Netlify Deploy Preview to Approved Merge"
-                    sizes="(min-width: 1024px) 992px, 100vw"
+                    sizes="(min-width: 1152px) 1072px, 100vw"
                     className="h-auto w-full min-w-[52rem] rounded-lg md:min-w-0"
                   />
                 </div>
@@ -703,14 +626,13 @@ export function TigerCaseStudy({
               </figcaption>
             </motion.figure>
           </div>
-        </section>
+        </Section>
 
         {/* Results */}
         <Section
           id="results"
           eyebrow="Results"
           title="Tiger MCP moved validation, demos and handoff earlier"
-          className="bg-slate-50"
         >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {outcomes.map((outcome, index) => (
@@ -747,6 +669,7 @@ export function TigerCaseStudy({
           id="decisions"
           eyebrow="Design decisions"
           title="Three design decisions that shaped what Tiger MCP makes"
+          className="bg-slate-50"
         >
           <Tabs defaultValue="balto">
             <TabsList
@@ -927,7 +850,6 @@ export function TigerCaseStudy({
           id="evaluator"
           eyebrow="The Evaluator"
           title="I built the loop that keeps Tiger MCP improving"
-          className="bg-slate-50"
         >
           <Prose>
             <p>
@@ -973,6 +895,7 @@ export function TigerCaseStudy({
           id="stats"
           eyebrow="Before & after"
           title="Some stats on fox before & after the introduction of fox evaluator"
+          className="bg-slate-50"
         >
           <motion.div {...reveal()}>
             <Card className="overflow-hidden p-0">
