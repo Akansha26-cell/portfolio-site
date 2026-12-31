@@ -5,13 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowLeft,
+  ArrowRight,
   BadgeCheck,
+  BookOpen,
   CalendarDays,
   Code,
   FlaskConical,
   Handshake,
   MessagesSquare,
+  MousePointerClick,
   Play,
   Presentation,
   Rocket,
@@ -375,6 +379,172 @@ function StepList({ items }: { items: string[] }) {
   );
 }
 
+function TabPanelMotion({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function DecisionCopy({
+  lead,
+  children,
+}: {
+  lead: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="max-w-3xl">
+      <h3 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
+        {lead}
+      </h3>
+      <p className="mt-4 text-base leading-relaxed text-slate-600">
+        {children}
+      </p>
+    </div>
+  );
+}
+
+function BigNumber({
+  before,
+  after,
+  label,
+  note,
+}: {
+  before: string;
+  after: string;
+  label: string;
+  note?: string;
+}) {
+  return (
+    <Card className="mt-8 max-w-3xl bg-white">
+      <CardContent className="py-2">
+        <p className="sr-only">
+          From {before} to {after} {label}.
+        </p>
+        <div
+          aria-hidden="true"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2"
+        >
+          <span className="text-5xl font-bold tracking-tight text-slate-400 tabular-nums md:text-7xl">
+            {before}
+          </span>
+          <ArrowRight className="size-8 text-slate-400 md:size-10" />
+          <span className="text-5xl font-bold tracking-tight text-indigo-600 tabular-nums md:text-7xl">
+            {after}
+          </span>
+        </div>
+        <p
+          aria-hidden="true"
+          className="mt-3 text-lg font-medium tracking-tight text-slate-900"
+        >
+          {label}
+        </p>
+        {note ? (
+          <p className="mt-3 text-sm leading-relaxed text-slate-500">{note}</p>
+        ) : null}
+      </CardContent>
+    </Card>
+  );
+}
+
+function Shot({
+  src,
+  width,
+  height,
+  alt,
+  label,
+  tone,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  label: string;
+  tone: "before" | "after";
+}) {
+  return (
+    <figure className="flex flex-col">
+      <figcaption className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-700">
+        <span
+          aria-hidden="true"
+          className={`size-2 rounded-full ${tone === "after" ? "bg-emerald-500" : "bg-slate-400"}`}
+        />
+        {label}
+      </figcaption>
+      <div
+        className={`flex-1 overflow-hidden rounded-xl border bg-white p-4 shadow-sm ${tone === "after" ? "border-emerald-200" : "border-slate-200"}`}
+      >
+        <Image
+          src={src}
+          width={width}
+          height={height}
+          alt={alt}
+          sizes="(min-width: 768px) 520px, 100vw"
+          className="mx-auto h-auto w-full max-w-[22rem] rounded-md"
+        />
+      </div>
+    </figure>
+  );
+}
+
+function GuidelinesFlow() {
+  const targets: { icon: LucideIcon; label: string }[] = [
+    { icon: MousePointerClick, label: "Prototypes" },
+    { icon: Code, label: "Features engineers build with Claude" },
+  ];
+  return (
+    <figure className="mt-8 max-w-3xl">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+        <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr] md:gap-6">
+          <div className="flex items-center gap-3 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-white">
+              <BookOpen aria-hidden="true" className="size-5" />
+            </span>
+            <span className="text-base font-semibold tracking-tight text-slate-900">
+              Design guidelines
+            </span>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="flex justify-center text-slate-400 md:flex-col md:gap-10"
+          >
+            <ArrowDown className="size-6 md:hidden" />
+            <ArrowRight className="hidden size-6 -rotate-[20deg] md:block" />
+            <ArrowRight className="hidden size-6 rotate-[20deg] md:block" />
+          </div>
+
+          <ul className="flex flex-col gap-3">
+            {targets.map((target) => (
+              <li
+                key={target.label}
+                className="flex items-center gap-3 rounded-xl bg-indigo-50/60 p-4 ring-1 ring-indigo-100"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600 ring-1 ring-indigo-200">
+                  <target.icon aria-hidden="true" className="size-4" />
+                </span>
+                <span className="text-sm font-medium text-slate-800">
+                  {target.label}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <figcaption className="sr-only">
+        Design guidelines feed both prototypes and features engineers build with
+        Claude.
+      </figcaption>
+    </figure>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
@@ -668,179 +838,107 @@ export function TigerCaseStudy({
         <Section
           id="decisions"
           eyebrow="Design decisions"
-          title="Three design decisions that shaped what Tiger MCP makes"
+          title="Three decisions that made its designs better"
           className="bg-slate-50"
         >
-          <Tabs defaultValue="balto">
+          <Tabs defaultValue="ask">
             <TabsList
               aria-label="Design decisions"
               className="w-full flex-col p-1 group-data-horizontal/tabs:h-auto sm:flex-row"
             >
               <TabsTrigger
-                value="balto"
+                value="ask"
                 className="h-auto w-full py-2 whitespace-normal"
               >
-                1. Designs like Balto
+                Only what you ask for
               </TabsTrigger>
               <TabsTrigger
-                value="guides"
+                value="standard"
                 className="h-auto w-full py-2 whitespace-normal"
               >
-                2. Product-owned guides
+                One design standard
               </TabsTrigger>
               <TabsTrigger
-                value="brief"
+                value="outcome"
                 className="h-auto w-full py-2 whitespace-normal"
               >
-                3. What vs. how
+                Ask for the outcome
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="balto" className="pt-6">
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <Prose>
-                  <p>
-                    <strong>
-                      1. Tiger MCP designs like Balto, not like a template.
-                    </strong>{" "}
-                    Tiger MCP was told to open every page with a label, a title
-                    and a description, and to prefer a row of stat cards. Our
-                    working pages go straight from filters to a table. I traced
-                    the mismatch, wrote restraint rules such as “build only what
-                    the brief asks”, and tested them against the current Tiger
-                    MCP. The reviewer did not know which draft was which.
-                  </p>
-                </Prose>
+            {/* Tab 1 */}
+            <TabsContent value="ask" className="pt-8">
+              <TabPanelMotion>
+                <DecisionCopy lead="It builds what you ask for, and nothing extra.">
+                  AI tools like to decorate. Ours kept adding cards, side panels
+                  and labels nobody had asked for, and designers spent their
+                  time deleting them. I wrote a short set of design rules,
+                  starting with &ldquo;build only what was asked&rdquo;.
+                </DecisionCopy>
 
-                <Figure
-                  src="/images/tiger/chart-d6487c41a8dff738.png"
-                  width={1344}
-                  height={544}
-                  kind="chart"
-                  alt="Chart: My rules cut unrequested elements from about 19 per draft to about 3 (unrequested elements per first draft · 3 builds per version)"
-                  caption="Unrequested elements per first draft · 3 builds per version"
-                  textVersion={
-                    <>
-                      <p>
-                        Elements the brief never asked for, per first draft.
-                        Same brief, scored blind.
-                      </p>
-                      <ul className="mt-2 space-y-1">
-                        <li>Current Tiger MCP: about 21, about 19, about 17</li>
-                        <li>My rules: 4, 3, 2 to 3</li>
-                      </ul>
-                    </>
-                  }
+                <BigNumber
+                  before="19"
+                  after="3"
+                  label="unrequested elements per draft"
+                  note="Average of three drafts each, scored without knowing which used my rules."
                 />
 
-                <Figure
-                  src="/images/tiger/image-597b6837e7e2b524.png"
-                  width={716}
-                  height={500}
-                  alt="Call list built by the current Tiger MCP with three stat cards, beside my version that goes straight to the table"
-                  sizes="(min-width: 768px) 716px, 100vw"
-                  imageClassName="mx-auto h-auto w-full max-w-[716px]"
-                  caption="The same screen after 26 rounds of replayed feedback: the current Tiger MCP (left) still opens with three stat cards, while my version (right) goes straight to the table."
-                />
-              </motion.div>
+                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <Shot
+                    src="/images/tiger/call-explorer-before.png"
+                    width={365}
+                    height={500}
+                    tone="before"
+                    label="Before: extra cards push the table down"
+                    alt="Call Explorer built before the rules: three stat cards sit above the call table"
+                  />
+                  <Shot
+                    src="/images/tiger/call-explorer-after.png"
+                    width={327}
+                    height={500}
+                    tone="after"
+                    label="After: straight to the table"
+                    alt="Call Explorer built with the rules: the page opens straight on the call table"
+                  />
+                </div>
+              </TabPanelMotion>
             </TabsContent>
 
-            <TabsContent value="guides" className="pt-6">
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <Prose>
-                  <p>
-                    <strong>
-                      2. Each product brings its own design guides.
-                    </strong>{" "}
-                    I first proposed writing Balto’s layout straight into Tiger
-                    MCP. Guides that live with each product turned out to be the
-                    better option, because Tiger MCP can then serve more than
-                    one. I wrote the Balto guidelines behind the guides Tiger
-                    MCP now reads on every build.
-                  </p>
-                </Prose>
-                <Card className="mt-6 max-w-3xl border-l-4 border-amber-400 bg-amber-50/50 ring-amber-100">
+            {/* Tab 2 */}
+            <TabsContent value="standard" className="pt-8">
+              <TabPanelMotion>
+                <DecisionCopy lead="The guidelines I created for the tool are now a company standard.">
+                  They tell AI which components to use, how to lay out a page,
+                  and what to show when something is empty or fails. They now
+                  live in Balto&rsquo;s main code repo too. When an engineer
+                  builds a small feature with Claude, it&rsquo;s told to read
+                  them first.
+                </DecisionCopy>
+
+                <Card className="mt-8 max-w-3xl border-l-4 border-amber-400 bg-amber-50/60 ring-amber-100">
                   <CardContent>
-                    <p className="text-base leading-relaxed text-slate-700">
-                      <strong className="font-semibold text-slate-900">
-                        The guides are now a company standard, not just a Tiger
-                        MCP feature.
-                      </strong>{" "}
-                      They live in Balto’s main product repo, and the repo’s
-                      instructions tell Claude to read them before it builds or
-                      changes a screen. Engineers often ship smaller features
-                      with Claude and no designer involved. Those features now
-                      start from the same design rules as every prototype.
+                    <p className="text-lg leading-relaxed font-semibold tracking-tight text-slate-900">
+                      Even features built without a designer now start from our
+                      design rules.
                     </p>
                   </CardContent>
                 </Card>
-              </motion.div>
+
+                <GuidelinesFlow />
+              </TabPanelMotion>
             </TabsContent>
 
-            <TabsContent value="brief" className="pt-6">
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <Prose>
-                  <p>
-                    <strong>
-                      3. The brief says what, and the guides decide how.
-                    </strong>{" "}
-                    Four of the five large briefs I checked told Tiger MCP which
-                    panels and dialogs to use. I ran one brief both ways. When
-                    the brief dictated the interface, the draft had 17 problems
-                    out of 24 checks. When the guides decided, it had 10.
-                  </p>
-                </Prose>
-                <div
-                  className="mt-8 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2"
-                  aria-hidden="true"
-                >
-                  {[
-                    {
-                      label: "Brief dictated the interface",
-                      value: 17,
-                      tone: "bg-slate-300",
-                    },
-                    {
-                      label: "Guides decided",
-                      value: 10,
-                      tone: "bg-indigo-600",
-                    },
-                  ].map((bar) => (
-                    <Card key={bar.label}>
-                      <CardContent className="space-y-3">
-                        <p className="text-sm font-medium text-slate-500">
-                          {bar.label}
-                        </p>
-                        <p className="text-3xl font-semibold tracking-tight text-slate-900">
-                          {bar.value}
-                          <span className="text-base font-medium text-slate-400">
-                            {" "}
-                            / 24
-                          </span>
-                        </p>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className={`h-full rounded-full ${bar.tone}`}
-                            style={{ width: `${(bar.value / 24) * 100}%` }}
-                          />
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </motion.div>
+            {/* Tab 3 */}
+            <TabsContent value="outcome" className="pt-8">
+              <TabPanelMotion>
+                <DecisionCopy lead="Describe what you need, not how it should look.">
+                  People often told the tool which pop-ups and panels to use. I
+                  tested the same request both ways, and the design was better
+                  when the guidelines made those choices.
+                </DecisionCopy>
+
+                <BigNumber before="17" after="10" label="design problems" />
+              </TabPanelMotion>
             </TabsContent>
           </Tabs>
         </Section>
