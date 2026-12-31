@@ -298,11 +298,11 @@ function Figure({
       {textVersion ? (
         <Accordion className="mt-2">
           <AccordionItem value="text-version">
-            <AccordionTrigger className="text-slate-600">
+            <AccordionTrigger className="text-base text-slate-600">
               Read this {kind} as text
             </AccordionTrigger>
             <AccordionContent>
-              <div className="text-sm leading-relaxed text-slate-600">
+              <div className="text-base leading-relaxed text-slate-600">
                 {textVersion}
               </div>
             </AccordionContent>
@@ -508,7 +508,7 @@ function GuidelinesFlow() {
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600 ring-1 ring-indigo-200">
                   <target.icon aria-hidden="true" className="size-4" />
                 </span>
-                <span className="text-sm font-medium text-slate-800">
+                <span className="text-base font-medium text-slate-800">
                   {target.label}
                 </span>
               </li>
@@ -572,15 +572,15 @@ export function TigerCaseStudy({
                     clickable product screen
                   </span>
                 </h1>
-                <p className="mt-4 text-sm font-medium text-slate-500">
+                <p className="mt-4 text-base font-medium text-slate-500">
                   Akansha Dubey
                 </p>
                 <Prose className="mt-6">
                   <p className="text-lg">
                     <strong>
                       Tiger MCP is Balto’s AI prototyping tool. It turns a
-                      written idea into a clickable screen inside our real
-                      product, in minutes.
+                      written idea into a clickable screen inside a copy of our
+                      real product, in minutes.
                     </strong>{" "}
                     It’s being used by CSM, Product, Design, Sales and
                     Engineering teams in Balto today to validate, demo and hand
@@ -599,7 +599,7 @@ export function TigerCaseStudy({
                     className={`h-full transition-shadow hover:shadow-md ${fact.metric ? "bg-indigo-50/40 ring-indigo-100" : "bg-white"}`}
                   >
                     <CardContent className="flex h-full flex-col gap-3">
-                      <p className="flex items-center gap-2 text-sm font-medium text-slate-500">
+                      <p className="flex items-center gap-2 text-base font-medium text-slate-500">
                         <fact.icon
                           aria-hidden="true"
                           className={`size-4 ${fact.metric ? "text-indigo-600" : "text-amber-500"}`}
@@ -610,7 +610,7 @@ export function TigerCaseStudy({
                         className={
                           fact.metric
                             ? "text-base leading-relaxed font-semibold tracking-tight text-slate-900"
-                            : "text-sm leading-relaxed text-slate-700"
+                            : "text-base leading-relaxed text-slate-700"
                         }
                       >
                         {fact.value}
@@ -670,7 +670,7 @@ export function TigerCaseStudy({
               <motion.li key={goal} {...reveal(index * 0.06)}>
                 <Card className="h-full transition-shadow hover:shadow-md">
                   <CardContent className="flex items-start gap-4">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-base font-semibold text-white">
                       {index + 1}
                     </span>
                     <p className="pt-0.5 text-base leading-relaxed text-slate-700">
@@ -687,7 +687,7 @@ export function TigerCaseStudy({
         <Section
           id="how-it-works"
           eyebrow="The Idea & Architecture"
-          title="How it works: from a sentence to a live product screen"
+          title="How it works: from a sentence to a clickable product screen"
           className="bg-slate-50"
         >
           <motion.blockquote
@@ -766,7 +766,7 @@ export function TigerCaseStudy({
                   Scroll sideways to see all five stages.{" "}
                 </span>
                 The Tiger prototyping pipeline, from a prompt in Claude Desktop
-                to an approved merge.
+                to an approved merge in the product copy.
               </figcaption>
             </motion.figure>
           </div>
@@ -801,9 +801,9 @@ export function TigerCaseStudy({
           </div>
           <Prose className="mt-8">
             <p>
-              Tiger MCP also spread beyond design. At least seven people in
-              product, design and customer-facing roles have made or shaped
-              prototypes with it.
+              Tiger MCP also spread beyond design. 11 people across CSM,
+              Product, Design, Sales and Engineering have built prototypes with
+              it.
             </p>
           </Prose>
         </Section>
@@ -824,27 +824,22 @@ export function TigerCaseStudy({
               aria-label="Design decisions"
               className="w-full shrink-0 items-stretch justify-start gap-1 self-start p-1.5 md:sticky md:top-8 md:w-64"
             >
-              {decisionTabs.map((tab, index) => (
+              {decisionTabs.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="h-auto justify-start gap-3 px-3 py-3 text-left whitespace-normal"
+                  className="h-auto justify-start gap-3 px-3 py-3 text-left text-base whitespace-normal"
                 >
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-indigo-600 ring-1 ring-slate-200">
                     <tab.icon aria-hidden="true" />
                   </span>
-                  <span className="flex flex-col">
-                    <span className="text-xs font-medium text-slate-500">
-                      Decision {index + 1}
-                    </span>
-                    <span>{tab.label}</span>
-                  </span>
+                  <span>{tab.label}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
 
             {/* Tab 1 */}
-            <TabsContent value="ask" className="min-w-0">
+            <TabsContent value="ask" className="min-w-0 text-base">
               <TabPanelMotion>
                 <DecisionCopy lead="It builds what you ask for, and nothing extra.">
                   AI tools like to decorate. Ours kept adding cards, side panels
@@ -881,7 +876,7 @@ export function TigerCaseStudy({
             </TabsContent>
 
             {/* Tab 2 */}
-            <TabsContent value="standard" className="min-w-0">
+            <TabsContent value="standard" className="min-w-0 text-base">
               <TabPanelMotion>
                 <DecisionCopy lead="The guidelines I created for the tool are now a company standard.">
                   They tell AI which components to use, how to lay out a page,
@@ -905,7 +900,7 @@ export function TigerCaseStudy({
             </TabsContent>
 
             {/* Tab 3 */}
-            <TabsContent value="outcome" className="min-w-0">
+            <TabsContent value="outcome" className="min-w-0 text-base">
               <TabPanelMotion>
                 <DecisionCopy lead="Describe what you need, not how it should look.">
                   People often told the tool which pop-ups and panels to use. I
@@ -979,7 +974,7 @@ export function TigerCaseStudy({
             <Card className="overflow-hidden p-0">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[36rem] text-left text-base">
-                  <thead className="bg-slate-50 text-sm text-slate-500">
+                  <thead className="bg-slate-50 text-base text-slate-500">
                     <tr>
                       <th scope="col" className="px-6 py-3 font-medium">
                         Measure

@@ -48,7 +48,7 @@ export default function Home() {
           >
             <Card size="sm" className="transition-colors group-hover:bg-muted">
               <CardHeader>
-                <CardTitle className="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
+                <CardTitle className="flex items-center justify-between gap-2 text-base font-medium text-foreground">
                   Case study: Tiger
                   <ArrowRight
                     aria-hidden="true"

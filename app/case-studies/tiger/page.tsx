@@ -5,7 +5,7 @@ import { TigerCaseStudy } from "./tiger-case-study";
 export const metadata: Metadata = {
   title: "Tiger MCP: from a sentence to a clickable product screen",
   description:
-    "Tiger MCP is Balto’s AI prototyping tool. It turns a written idea into a clickable screen inside our real product, in minutes.",
+    "Tiger MCP is Balto’s AI prototyping tool. It turns a written idea into a clickable screen inside a copy of our real product, in minutes.",
 };
 
 // Explainer video and poster live in /public/videos.
