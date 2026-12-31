@@ -8,7 +8,6 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   BookOpen,
   CalendarDays,
   Code,
@@ -22,7 +21,6 @@ import {
   Rocket,
   Sparkles,
   Target,
-  Timer,
   UserRound,
   Users,
   Wrench,
@@ -81,7 +79,6 @@ const facts: {
   icon: LucideIcon;
   label: string;
   value: string;
-  wide?: boolean;
   metric?: boolean;
 }[] = [
   {
@@ -89,33 +86,18 @@ const facts: {
     label: "My role",
     value:
       "Product designer. I identified the problem and came up with the concept, then worked with engineers and Claude to get the pipeline built. Once teams adopted it, I took ownership of its continuous improvement and built the evaluator flow for it",
-    wide: true,
   },
   {
     icon: Wrench,
     label: "What I own",
     value:
-      "Continuous improvement: the design guides, design rules, experiments and evaluator, built with Claude Code. Engineers built Tiger MCP’s AI pipeline",
-    wide: true,
+      "I own Tiger MCP’s design quality: what its screens look like, the rules it designs by, the design systems it builds on and the system for its continuous improvement. Tiger MCP's AI pipeline was built by engineers",
   },
   { icon: CalendarDays, label: "When", value: "August to December 2026" },
   {
-    icon: Timer,
-    label: "Speed",
-    value: "Median 3 minutes to a first build",
-    metric: true,
-  },
-  {
     icon: Users,
-    label: "Reach",
-    value: "About 50 ideas on the product board have a Tiger MCP prototype",
-    metric: true,
-  },
-  {
-    icon: BadgeCheck,
-    label: "Quality",
-    value:
-      "Unrequested UI per draft cut from about 19 elements to about 3 in a blind test",
+    label: "Adoption",
+    value: "50+ prototypes built by 11 users since Oct 2026",
     metric: true,
   },
 ];
@@ -598,12 +580,11 @@ export function TigerCaseStudy({
                     <strong>
                       Tiger MCP is Balto’s AI prototyping tool. It turns a
                       written idea into a clickable screen inside our real
-                      product, usually in minutes.
+                      product, in minutes.
                     </strong>{" "}
-                    Teams use it to validate, demo and hand off work before
-                    engineering commits to building it. I own Tiger MCP’s design
-                    quality: what its screens look like, the rules it designs
-                    by, and the system that keeps improving it.
+                    It’s being used by CSM, Product, Design, Sales and
+                    Engineering teams in Balto today to validate, demo and hand
+                    off work before engineering commits to building it.
                   </p>
                 </Prose>
               </motion.div>
@@ -611,13 +592,9 @@ export function TigerCaseStudy({
               <VideoSlot src={videoSrc} poster={videoPoster} />
             </div>
 
-            <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {facts.map((fact, index) => (
-                <motion.div
-                  key={fact.label}
-                  {...reveal(index * 0.05)}
-                  className={fact.wide ? "sm:col-span-2" : ""}
-                >
+                <motion.div key={fact.label} {...reveal(index * 0.05)}>
                   <Card
                     className={`h-full transition-shadow hover:shadow-md ${fact.metric ? "bg-indigo-50/40 ring-indigo-100" : "bg-white"}`}
                   >
