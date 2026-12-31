@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { TigerCaseStudy } from "./tiger-case-study";
 
 export const metadata: Metadata = {
-  title: "Tiger — Case Study",
+  title: "Tiger MCP: from a sentence to a clickable product screen",
   description:
-    "From natural language prompt to live Netlify Deploy Preview via a custom MCP server.",
+    "Tiger MCP is Balto’s AI prototyping tool. It turns a written idea into a clickable screen inside our real product, usually in minutes.",
 };
 
 // Explainer video and poster live in /public/videos.
