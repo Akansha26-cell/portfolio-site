@@ -1,13 +1,7 @@
-# Tiger Prototyping Agent Rules
+# Tiger Prototyping Rules
 
-When asked to create or modify a prototype on this repository (`portfolio-site`), ALWAYS follow this workflow:
-
-1. **Read First:** Call `get_design_system()` and read the relevant target files before writing any code.
-2. **Never Edit `main` Directly:** Every prototype must happen on a new branch prefixed with `proto/` (e.g., `proto/green-cta-button` or `proto/new-case-study-fintech`).
-3. **Minimal, Focused Diffs:** Only modify the files necessary for the user's request. Do not refactor unrelated code or delete existing content unless asked.
-4. **Stay On-System:** Reuse `shadcn/ui` primitives (Base UI) and semantic tokens from `DESIGN_SYSTEM.md`. If a user asks for a color/style change, prefer updating the token in `app/globals.css` rather than hardcoding inline styles.
-5. **Open a Pull Request:** After committing changes to the `proto/*` branch, open a PR summarizing:
-   - What changed (bullet list)
-   - Which tokens or components were touched
-   - Any design trade-offs to review in the Netlify Deploy Preview URL
-6. **Wait for Approval:** Never call `merge_prototype()` until the user explicitly confirms they reviewed the preview and wants to merge to `main`.
+1. **Always inspect the design system first** by calling `get_design_system` before writing or modifying UI code.
+2. **Use shadcn/ui components (`@/components/ui/*`), `lucide-react` icons, and `framer-motion`** where appropriate—never build plain, static, monochrome README-style pages.
+3. **Interactivity over walls of text:** For case studies and complex workflows, include interactive elements (such as `Tabs`, clickable steppers, filter pills, or expandable payloads).
+4. **Never commit directly to `main`.** Always create a `proto/*` branch, commit changes, and open a Pull Request so Netlify generates a Deploy Preview URL.
+5. **Never merge a PR without explicit human approval.**
