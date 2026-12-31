@@ -12,6 +12,7 @@ import {
   BookOpen,
   CalendarDays,
   Code,
+  Eraser,
   FlaskConical,
   Handshake,
   MessagesSquare,
@@ -20,6 +21,7 @@ import {
   Presentation,
   Rocket,
   Sparkles,
+  Target,
   Timer,
   UserRound,
   Users,
@@ -173,6 +175,12 @@ const outcomes: { icon: LucideIcon; goal: string; result: string }[] = [
     result:
       "One customer request became a prototype in 12 minutes and shipped in about 2.5 days",
   },
+];
+
+const decisionTabs: { value: string; label: string; icon: LucideIcon }[] = [
+  { value: "ask", label: "Only what you ask for", icon: Eraser },
+  { value: "standard", label: "One design standard", icon: BookOpen },
+  { value: "outcome", label: "Ask for the outcome", icon: Target },
 ];
 
 const evaluatorStats: { measure: string; before: string; after: string }[] = [
@@ -414,19 +422,14 @@ function BigNumber({
   before,
   after,
   label,
-  note,
 }: {
   before: string;
   after: string;
   label: string;
-  note?: string;
 }) {
   return (
-    <Card className="mt-8 max-w-3xl bg-white">
-      <CardContent className="py-2">
-        <p className="sr-only">
-          From {before} to {after} {label}.
-        </p>
+    <Card className="mt-8 w-fit max-w-full bg-white">
+      <CardContent className="py-2 pr-8">
         <div
           aria-hidden="true"
           className="flex flex-wrap items-center gap-x-5 gap-y-2"
@@ -439,15 +442,9 @@ function BigNumber({
             {after}
           </span>
         </div>
-        <p
-          aria-hidden="true"
-          className="mt-3 text-lg font-medium tracking-tight text-slate-900"
-        >
+        <p className="mt-3 text-lg font-medium tracking-tight text-slate-900">
           {label}
         </p>
-        {note ? (
-          <p className="mt-3 text-sm leading-relaxed text-slate-500">{note}</p>
-        ) : null}
       </CardContent>
     </Card>
   );
@@ -594,7 +591,7 @@ export function TigerCaseStudy({
                   </span>
                 </h1>
                 <p className="mt-4 text-sm font-medium text-slate-500">
-                  Dec 31, 2026 · Akansha Dubey
+                  Akansha Dubey
                 </p>
                 <Prose className="mt-6">
                   <p className="text-lg">
@@ -841,33 +838,36 @@ export function TigerCaseStudy({
           title="Three decisions that made its designs better"
           className="bg-slate-50"
         >
-          <Tabs defaultValue="ask">
+          <Tabs
+            defaultValue="ask"
+            orientation="vertical"
+            className="flex-col gap-6 md:flex-row md:gap-10"
+          >
             <TabsList
               aria-label="Design decisions"
-              className="w-full flex-col p-1 group-data-horizontal/tabs:h-auto sm:flex-row"
+              className="w-full shrink-0 items-stretch justify-start gap-1 self-start p-1.5 md:sticky md:top-8 md:w-64"
             >
-              <TabsTrigger
-                value="ask"
-                className="h-auto w-full py-2 whitespace-normal"
-              >
-                Only what you ask for
-              </TabsTrigger>
-              <TabsTrigger
-                value="standard"
-                className="h-auto w-full py-2 whitespace-normal"
-              >
-                One design standard
-              </TabsTrigger>
-              <TabsTrigger
-                value="outcome"
-                className="h-auto w-full py-2 whitespace-normal"
-              >
-                Ask for the outcome
-              </TabsTrigger>
+              {decisionTabs.map((tab, index) => (
+                <TabsTrigger
+                  key={tab.value}
+                  value={tab.value}
+                  className="h-auto justify-start gap-3 px-3 py-3 text-left whitespace-normal"
+                >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-indigo-600 ring-1 ring-slate-200">
+                    <tab.icon aria-hidden="true" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="text-xs font-medium text-slate-500">
+                      Decision {index + 1}
+                    </span>
+                    <span>{tab.label}</span>
+                  </span>
+                </TabsTrigger>
+              ))}
             </TabsList>
 
             {/* Tab 1 */}
-            <TabsContent value="ask" className="pt-8">
+            <TabsContent value="ask" className="min-w-0">
               <TabPanelMotion>
                 <DecisionCopy lead="It builds what you ask for, and nothing extra.">
                   AI tools like to decorate. Ours kept adding cards, side panels
@@ -879,8 +879,7 @@ export function TigerCaseStudy({
                 <BigNumber
                   before="19"
                   after="3"
-                  label="unrequested elements per draft"
-                  note="Average of three drafts each, scored without knowing which used my rules."
+                  label="Brought down unrequested elements per draft from 19 to 3"
                 />
 
                 <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -905,7 +904,7 @@ export function TigerCaseStudy({
             </TabsContent>
 
             {/* Tab 2 */}
-            <TabsContent value="standard" className="pt-8">
+            <TabsContent value="standard" className="min-w-0">
               <TabPanelMotion>
                 <DecisionCopy lead="The guidelines I created for the tool are now a company standard.">
                   They tell AI which components to use, how to lay out a page,
@@ -929,7 +928,7 @@ export function TigerCaseStudy({
             </TabsContent>
 
             {/* Tab 3 */}
-            <TabsContent value="outcome" className="pt-8">
+            <TabsContent value="outcome" className="min-w-0">
               <TabPanelMotion>
                 <DecisionCopy lead="Describe what you need, not how it should look.">
                   People often told the tool which pop-ups and panels to use. I
@@ -937,7 +936,11 @@ export function TigerCaseStudy({
                   when the guidelines made those choices.
                 </DecisionCopy>
 
-                <BigNumber before="17" after="10" label="design problems" />
+                <BigNumber
+                  before="17"
+                  after="10"
+                  label="Brought down design problems from 17 to 10"
+                />
               </TabPanelMotion>
             </TabsContent>
           </Tabs>
@@ -992,7 +995,7 @@ export function TigerCaseStudy({
         <Section
           id="stats"
           eyebrow="Before & after"
-          title="Some stats on fox before & after the introduction of fox evaluator"
+          title="Some stats on Tiger MCP before & after the introduction of Tiger MCP evaluator"
           className="bg-slate-50"
         >
           <motion.div {...reveal()}>
@@ -1042,10 +1045,7 @@ export function TigerCaseStudy({
           </motion.div>
 
           <Separator className="mt-16 bg-slate-200" />
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-slate-500">
-              Dec 31, 2026 · Akansha Dubey
-            </p>
+          <div className="mt-8 flex justify-end">
             <Button
               variant="outline"
               nativeButton={false}
