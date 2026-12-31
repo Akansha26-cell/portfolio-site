@@ -166,7 +166,6 @@ const decisionTabs: { value: string; label: string; icon: LucideIcon }[] = [
 ];
 
 const evaluatorStats: { measure: string; before: string; after: string }[] = [
-  { measure: "Builds per prototype (median)", before: "3.5", after: "2" },
   {
     measure: "#. of iterations needed to get the final prototype (avg)",
     before: "19",
