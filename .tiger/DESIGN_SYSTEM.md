@@ -1,32 +1,23 @@
-# Design System — portfolio-site
+# Design System — Portfolio Site
 
-This project uses **Tailwind CSS** + **shadcn/ui** components powered by **Base UI (`@base-ui/react`)** and the **Nova** preset. All styling must use semantic CSS variable tokens defined in `app/globals.css`.
+## Aesthetic Direction
+Modern, high-craft SaaS / Design Engineer portfolio (inspired by Linear, Vercel, and Stripe Docs). Clean, generous whitespace, strong visual hierarchy, crisp borders, subtle shadows, and purposeful color accents.
 
-## 1. Color Tokens (Semantic Only)
-- **Primary / Accent:** `bg-primary`, `text-primary-foreground` (main CTAs, active states)
-- **Secondary:** `bg-secondary`, `text-secondary-foreground` (subtle buttons, tags)
-- **Backgrounds:** `bg-background` (page canvas), `bg-card` (cards & elevated surfaces)
-- **Text:** `text-foreground` (headings/body), `text-muted-foreground` (captions, metadata)
-- **Borders:** `border-border`
-- **Destructive:** `bg-destructive`, `text-destructive-foreground`
+## Typography
+- **Headings & UI Copy:** Crisp geometric sans-serif (`Inter`, `Geist`, or system sans) with tight tracking (`tracking-tight`) on headings.
+- **Body Text:** Minimum `text-base` (16px) with `leading-relaxed` for readability. Card descriptions minimum `text-sm` (14px).
+- **Monospace:** Strictly reserved for code snippets, branch names (`proto/*`), file paths, and MCP tool names.
 
-**Rule:** Never use hardcoded hex codes (e.g., `#3b82f6`) or arbitrary Tailwind colors (e.g., `bg-blue-500`) in components unless explicitly asked to test a brand-new token in `app/globals.css`.
+## Color Palette & Semantics
+- **Neutral Base:** Clean slate scale (`slate-50` / `white` surfaces, `slate-200` borders, `slate-900` headings, `slate-600` body). Dark slate (`slate-950`) for hero media containers and code blocks.
+- **Primary Brand Accent:** Electric Indigo (`indigo-600` / `#4F46E5`) for active states, primary buttons, and key highlights.
+- **Tiger Accent:** Warm Amber (`amber-500` / `#F59E0B`) used sparingly for Tiger badges, eyebrows, and callouts.
+- **Semantic Status Badges:**
+  - Read / Safe: Emerald (`emerald-50` bg, `emerald-700` text, `emerald-200` border)
+  - Write / Branch: Indigo (`indigo-50` bg, `indigo-700` text, `indigo-200` border)
+  - Human-Gated Merge: Amber (`amber-50` bg, `amber-800` text, `amber-200` border)
 
-## 2. Typography
-- Font family: Configured in `app/layout.tsx` via `next/font/google`
-- Scale:
-  - Page Title (H1): `text-4xl font-bold tracking-tight md:text-5xl`
-  - Section Title (H2): `text-2xl font-semibold tracking-tight md:text-3xl`
-  - Card Title (H3): `text-lg font-semibold`
-  - Body: `text-base leading-relaxed text-muted-foreground`
-  - Metadata / Labels: `text-sm font-medium`
-
-## 3. Spacing & Layout
-- Max page container width: `max-w-5xl mx-auto px-6`
-- Vertical section spacing: `py-16 md:py-24`
-- Grid gap for case study cards: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6`
-- Border radius: Inherit from `--radius` (`rounded-lg`, `rounded-md`, `rounded-sm`).
-
-## 4. Accessibility
-- All interactive elements must preserve **Base UI (`@base-ui/react`)** keyboard navigation, ARIA attributes, and focus rings (`focus-visible:ring-2`).
-- Maintain a minimum `4.5:1` contrast ratio for body text.
+## Layout & Spacing
+- Max container width: `max-w-5xl` or `max-w-6xl` centered with `px-6`.
+- Generous vertical section rhythm: `py-20` to `py-24`.
+- Cards: Rounded corners (`rounded-xl`), crisp 1px border, subtle hover lift/border highlight.

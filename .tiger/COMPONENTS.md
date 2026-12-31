@@ -1,17 +1,17 @@
-# Component Inventory
+# Available UI Components
 
-Always check and reuse these existing components before creating new ones.
+Always prefer these installed components over raw HTML/Tailwind `<div>` imitations:
 
-## UI Primitives (`components/ui/`)
-Powered by **shadcn/ui** (`@base-ui/react` + Nova preset). Do not replace these with raw HTML elements when a primitive exists.
-- **Button** (`@/components/ui/button`): Supports `variant` (`default`, `secondary`, `outline`, `ghost`, `destructive`, `link`) and `size` (`default`, `sm`, `lg`, `icon`).
-- **Card** (`@/components/ui/card`): Contains `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`.
-- **Badge** (`@/components/ui/badge`): Used for project tags, roles, and tech stack pills (`default`, `secondary`, `outline`).
-
-## Custom Portfolio Components (`components/`)
-- **Navbar** (`@/components/Navbar.tsx`): Top navigation bar with site title/logo and links (`Work`, `About`, `Contact`). *(Create when building the first homepage layout.)*
-- **CaseStudyCard** (`@/components/CaseStudyCard.tsx`): Reusable project card displaying cover image, title, summary, tags, and link to `/work/[slug]`. *(Create when building the first homepage layout.)*
-
-## Pages (`app/`)
-- `/` (`app/page.tsx`): Homepage with Hero section and grid of case study cards.
-- `/work/[slug]` (`app/work/[slug]/page.tsx`): Dynamic case study detail page.
+- **shadcn/ui (`@/components/ui/*`):**
+  - `Button` — Primary/secondary actions, CTAs, interactive triggers
+  - `Badge` — Eyebrows, tags, semantic status indicators (Read / Write / Merge)
+  - `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) — Structured content blocks and feature cards
+  - `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`) — Interactive pipelines, steppers, and filter views
+  - `Accordion` — Expandable FAQs, payloads, or deep-dive details
+  - `Dialog` — Modals or enlarged previews
+  - `Separator` — Subtle horizontal/vertical dividers
+  - `Tooltip` — Contextual micro-explanations
+  - `ScrollArea` — Overflowing code or payload containers
+  - `Avatar` — Profile or author indicators
+- **Icons:** `lucide-react` (always pair key cards, steps, and buttons with clean 16–20px icons).
+- **Motion:** `framer-motion` (use subtle transitions for tab switches, hover states, and fade-in reveals; avoid heavy/distracting animations).
