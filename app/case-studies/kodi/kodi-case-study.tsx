@@ -569,34 +569,41 @@ export function KodiCaseStudy({
               Back to home
             </Button>
 
-            <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-              >
-                <Badge variant="outline" className={eyebrowBadge}>
-                  <Image src="/images/kodi/kodi-icon.svg" width={14} height={14} alt="" unoptimized />
-                  Case Study · Page-aware Kodi
-                </Badge>
-                <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-                  Teaching an AI assistant to{" "}
-                  <span className="text-indigo-600">use the product like a person</span>
-                </h1>
-                <p className="mt-4 text-base font-medium text-slate-500">Akansha Dubey</p>
-                <Prose className="mt-6">
-                  <p className="text-lg">
-                    <strong>
-                      I designed the interaction system that lets Balto’s AI assistant operate any
-                      product page like a person: six reusable patterns and one autonomy rule.
-                    </strong>{" "}
-                    Together they became the standard for Kodi across Balto Cloud.
-                  </p>
-                </Prose>
-              </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="mx-auto mt-10 flex max-w-3xl flex-col items-center text-center"
+            >
+              <Badge variant="outline" className={eyebrowBadge}>
+                <Image src="/images/kodi/kodi-icon.svg" width={14} height={14} alt="" unoptimized />
+                Case Study · Page-aware Kodi
+              </Badge>
+              <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+                Teaching an AI assistant to{" "}
+                <span className="text-indigo-600">use the product like a person</span>
+              </h1>
+              <p className="mt-4 text-base font-medium text-slate-500">Akansha Dubey</p>
+            </motion.div>
 
+            <div className="mx-auto mt-10 max-w-5xl">
               <VideoSlot src={videoSrc} poster={videoPoster} />
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+              className="mx-auto mt-10 max-w-3xl text-center"
+            >
+              <p className="text-lg leading-relaxed text-slate-600">
+                <strong className="font-semibold text-slate-900">
+                  I designed the interaction system that lets Balto’s AI assistant operate any
+                  product page like a person: six reusable patterns and one autonomy rule.
+                </strong>{" "}
+                Together they became the standard for Kodi across Balto Cloud.
+              </p>
+            </motion.div>
 
             <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {facts.map((fact, index) => (
