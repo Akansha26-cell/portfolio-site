@@ -390,7 +390,11 @@ function CodeBlock({
   );
 }
 
-function VideoSlot({ src }: { src?: string }) {
+function VideoSlot({ src, poster }: { src?: string; poster?: string }) {
+  // Falls back to the placeholder if the file is missing or can't play.
+  const [failed, setFailed] = React.useState(false);
+  const showVideo = Boolean(src) && !failed;
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.98 }}
@@ -398,14 +402,16 @@ function VideoSlot({ src }: { src?: string }) {
       transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
       className="relative aspect-video overflow-hidden rounded-xl bg-slate-950 shadow-2xl shadow-indigo-900/10 ring-1 ring-slate-900/10"
     >
-      {src ? (
+      {showVideo ? (
         <video
           className="h-full w-full object-cover"
           src={src}
+          poster={poster}
           controls
           playsInline
           preload="metadata"
-          aria-label="Tiger explainer video"
+          aria-label="Meet Tiger: explainer video"
+          onError={() => setFailed(true)}
         />
       ) : (
         <>
@@ -432,7 +438,13 @@ function VideoSlot({ src }: { src?: string }) {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-export function TigerCaseStudy({ videoSrc }: { videoSrc?: string }) {
+export function TigerCaseStudy({
+  videoSrc,
+  videoPoster,
+}: {
+  videoSrc?: string;
+  videoPoster?: string;
+}) {
   const [filter, setFilter] = React.useState<Filter>("all");
   const visibleTools =
     filter === "all" ? tools : tools.filter((tool) => tool.tone === filter);
@@ -522,7 +534,7 @@ export function TigerCaseStudy({ videoSrc }: { videoSrc?: string }) {
                 </dl>
               </motion.div>
 
-              <VideoSlot src={videoSrc} />
+              <VideoSlot src={videoSrc} poster={videoPoster} />
             </div>
           </div>
         </section>
