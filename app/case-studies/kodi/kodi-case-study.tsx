@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowLeft,
+  ArrowRight,
   BarChart3,
   Blocks,
   CalendarDays,
@@ -373,6 +375,169 @@ function Shot({ src, alt, label }: { src: string; alt: string; label: string }) 
 }
 
 /* ------------------------------------------------------------------ */
+/* Decision flow: how Kodi picks a pattern                             */
+/* ------------------------------------------------------------------ */
+
+type FlowExample = { request: string; row: number; sub?: "yes" | "no" };
+
+const flowRows: {
+  question: string;
+  yesLabel?: string;
+  outcome?: string;
+  sub?: { question: string; yes: string; no: string; noLabel: string };
+}[] = [
+  { question: "Sends something or leaves Balto?", outcome: "Confirm before it leaves" },
+  {
+    question: "Affects what others see or rely on?",
+    sub: {
+      question: "Is the text already on the page?",
+      yes: "Stage edits",
+      no: "Prefill a form",
+      noLabel: "new or big object",
+    },
+  },
+  { question: "Changes what the page shows?", yesLabel: "filters, sort, open, tab", outcome: "Drive the view" },
+  { question: "Is the answer a place on the page?", yesLabel: "explain or find", outcome: "Point at the UI" },
+];
+
+const flowExamples: FlowExample[] = [
+  { request: "Export last week’s scores", row: 0 },
+  { request: "Tighten this AI prompt", row: 1, sub: "yes" },
+  { request: "Add these to a team playlist", row: 1, sub: "no" },
+  { request: "Show Andrew’s calls from last week", row: 2 },
+  { request: "Where do I change the threshold?", row: 3 },
+  { request: "Why did this call fail compliance?", row: 4 },
+];
+
+function Outcome({ label, active }: { label: string; active: boolean }) {
+  return (
+    <span
+      className={`inline-flex w-full items-center justify-center rounded-lg px-4 py-3 text-center text-base font-semibold transition-colors duration-200 ${
+        active
+          ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+          : "bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
+function Branch({ label, active }: { label: string; active: boolean }) {
+  return (
+    <span
+      className={`flex items-center gap-2 text-sm font-medium whitespace-nowrap ${active ? "text-indigo-600" : "text-slate-400"}`}
+    >
+      <ArrowRight aria-hidden="true" className="hidden size-4 md:block" />
+      <ArrowDown aria-hidden="true" className="size-4 md:hidden" />
+      {label}
+    </span>
+  );
+}
+
+function DecisionFlow() {
+  const [selected, setSelected] = React.useState<number | null>(null);
+  const example = selected === null ? null : flowExamples[selected];
+
+  const rowState = (index: number) => {
+    if (!example) return "idle";
+    if (index < example.row) return "passed";
+    if (index === example.row) return "hit";
+    return "idle";
+  };
+
+  const questionClass = (state: string) =>
+    `rounded-lg border px-4 py-3 text-base font-medium transition-colors duration-200 ${
+      state === "hit"
+        ? "border-indigo-400 bg-white text-slate-900 ring-2 ring-indigo-200"
+        : state === "passed"
+          ? "border-slate-300 bg-slate-100 text-slate-500"
+          : "border-slate-200 bg-white text-slate-900"
+    }`;
+
+  return (
+    <motion.figure {...reveal()} className="mt-10">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-8">
+        <p className="text-lg font-semibold tracking-tight text-slate-900">
+          How Kodi picks a pattern: four questions, riskiest first
+        </p>
+        <p className="mt-1 text-base text-slate-600">
+          Kodi asks these top to bottom and stops at the first yes. Pick a request to trace it.
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Example requests">
+          {flowExamples.map((item, index) => (
+            <button
+              key={item.request}
+              type="button"
+              aria-pressed={selected === index}
+              onClick={() => setSelected(selected === index ? null : index)}
+              className={`rounded-full px-3 py-1.5 text-base transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none ${
+                selected === index
+                  ? "bg-indigo-600 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              “{item.request}”
+            </button>
+          ))}
+        </div>
+
+        <ol className="mt-8 space-y-4">
+          {flowRows.map((row, index) => {
+            const state = rowState(index);
+            const hit = state === "hit";
+            return (
+              <li
+                key={row.question}
+                className="grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1fr)] md:gap-5"
+              >
+                <div className={questionClass(state)}>
+                  <span className="mr-2 text-slate-400 tabular-nums">{index + 1}.</span>
+                  {row.question}
+                  {state === "passed" ? (
+                    <span className="ml-2 text-sm font-medium text-slate-500">no</span>
+                  ) : null}
+                </div>
+                <Branch label={row.yesLabel ? `yes: ${row.yesLabel}` : "yes"} active={hit} />
+                {row.sub ? (
+                  <div className="flex flex-col gap-3 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
+                    <p className="text-base font-medium text-slate-700">{row.sub.question}</p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm text-slate-500">yes</span>
+                        <Outcome label={row.sub.yes} active={hit && example?.sub === "yes"} />
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm text-slate-500">no: {row.sub.noLabel}</span>
+                        <Outcome label={row.sub.no} active={hit && example?.sub === "no"} />
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <Outcome label={row.outcome ?? ""} active={hit} />
+                )}
+              </li>
+            );
+          })}
+          <li className="grid grid-cols-1 items-center gap-3 md:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1fr)] md:gap-5">
+            <div className="text-base text-slate-500 md:text-right">
+              No to all four: a question about the data
+            </div>
+            <Branch label="otherwise" active={rowState(4) === "hit"} />
+            <Outcome label="Answer in chat" active={rowState(4) === "hit"} />
+          </li>
+        </ol>
+      </div>
+      <figcaption className="mt-3 text-sm leading-relaxed text-slate-500">
+        The first three questions catch changes that reach other people, so they decide which
+        patterns stop one click short.
+      </figcaption>
+    </motion.figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -642,6 +807,8 @@ export function KodiCaseStudy({
               reads those rules every time it opens, so the same rule works on every page.
             </p>
           </Prose>
+
+          <DecisionFlow />
         </Section>
 
         {/* Worked example */}
