@@ -8,10 +8,10 @@ export const metadata: Metadata = {
     "From natural language prompt to live Netlify Deploy Preview via a custom MCP server.",
 };
 
-// Put your explainer video in /public (e.g. /public/videos/tiger-explainer.mp4)
-// and set the path here, e.g. "/videos/tiger-explainer.mp4".
-const VIDEO_SRC: string | undefined = undefined;
+// Explainer video and poster live in /public/videos.
+const VIDEO_SRC = "/videos/tiger-explainer.mp4";
+const VIDEO_POSTER = "/videos/tiger-explainer-poster.jpg";
 
 export default function TigerCaseStudyPage() {
-  return <TigerCaseStudy videoSrc={VIDEO_SRC} />;
+  return <TigerCaseStudy videoSrc={VIDEO_SRC} videoPoster={VIDEO_POSTER} />;
 }
