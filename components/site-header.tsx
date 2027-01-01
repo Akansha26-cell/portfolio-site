@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 
@@ -33,12 +33,12 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              buttonVariants(),
-              "h-9 bg-indigo-600 px-3 text-white hover:bg-indigo-700",
+              buttonVariants({ variant: "link" }),
+              "h-9 px-2 text-slate-700 hover:text-indigo-600",
             )}
           >
-            <FileText aria-hidden="true" className="hidden sm:block" />
             Open Resume
+            <ArrowUpRight aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
