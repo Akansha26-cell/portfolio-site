@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { SplitHeadline } from "@/components/split-headline";
+import { SurpriseCard } from "@/components/surprise-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -46,7 +46,7 @@ const work = [
     title: "Designing for the day I leave",
     // Max 15 words.
     intro:
-      "A website redesign built from reusable sections, so engineers can make new pages themselves.",
+      "OroSoft’s website, rebuilt from reusable sections so engineers can make new pages themselves.",
     icon: "/images/orosoft/orosoft-icon.svg",
     iconTone: "bg-sky-50 ring-sky-200",
     tags: ["Website redesign", "Design systems", "Strapi CMS"],
@@ -82,6 +82,9 @@ export default function Home() {
               between design and production with a cup of tea in my hand and my
               cats on the desk.
             </p>
+            <div className="animate-in fade-in slide-in-from-bottom-4 mt-8 duration-700">
+              <SurpriseCard />
+            </div>
           </div>
 
           <div className="animate-in fade-in zoom-in-95 duration-700">
@@ -153,7 +156,10 @@ export default function Home() {
                         </p>
                       </div>
 
-                      <ul className="flex flex-wrap gap-2" aria-label="Topics">
+                      <ul
+                        className="mt-auto flex flex-wrap gap-2"
+                        aria-label="Topics"
+                      >
                         {item.tags.map((tag) => (
                           <li key={tag}>
                             <Badge variant="outline" className="bg-white">
@@ -162,14 +168,6 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
-
-                      <span className="mt-auto inline-flex items-center gap-1.5 text-base font-medium text-indigo-600">
-                        Read {item.label.toLowerCase()}
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="size-4 transition-transform group-hover:translate-x-0.5"
-                        />
-                      </span>
                     </CardContent>
                   </Card>
                 </Link>
