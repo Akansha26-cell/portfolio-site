@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { SplitHeadline } from "@/components/split-headline";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -51,16 +52,21 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 bg-linear-to-b from-amber-50 via-white to-white"
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr]">
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <p className="text-lg font-medium text-amber-700">
+          <div>
+            <p className="animate-in fade-in slide-in-from-bottom-4 text-lg font-medium text-amber-700 duration-700">
               Hey I am Akansha!
             </p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">
-              Half <span className="text-indigo-600">product designer</span>.
-              Half <span className="text-amber-600">workflow builder</span> and
-              all about tea &amp; cats 🐾
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+            <SplitHeadline
+              className="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl"
+              parts={[
+                { text: "Half " },
+                { text: "product designer", className: "text-indigo-600" },
+                { text: ". Half " },
+                { text: "workflow builder", className: "text-amber-600" },
+                { text: " and all about tea & cats 🐾" },
+              ]}
+            />
+            <p className="animate-in fade-in slide-in-from-bottom-4 mt-6 max-w-xl text-lg leading-relaxed text-slate-600 duration-700">
               I craft intuitive SaaS experiences and automate the messy parts
               between design and production with a cup of tea in my hand and my
               cats on the desk.
