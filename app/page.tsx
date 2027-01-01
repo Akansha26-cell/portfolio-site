@@ -40,6 +40,17 @@ const work = [
     iconTone: "bg-indigo-50 ring-indigo-200",
     tags: ["AI interaction design", "Design systems", "Behavioural research"],
   },
+  {
+    href: "/case-studies/orosoft",
+    label: "Case study",
+    title: "Designing for the day I leave",
+    // Max 15 words.
+    intro:
+      "A website redesign built from reusable sections, so engineers can make new pages themselves.",
+    icon: "/images/orosoft/orosoft-icon.svg",
+    iconTone: "bg-sky-50 ring-sky-200",
+    tags: ["Website redesign", "Design systems", "Strapi CMS"],
+  },
 ];
 
 export default function Home() {
