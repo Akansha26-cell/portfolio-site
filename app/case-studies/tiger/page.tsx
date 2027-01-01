@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TigerCaseStudy } from "./tiger-case-study";
 
 export const metadata: Metadata = {
-  title: "Tiger MCP: from a sentence to a clickable product screen",
+  title: "Giving away the best part of my job: Tiger MCP",
   description:
     "Tiger MCP is Balto’s AI prototyping tool. It turns a written idea into a clickable screen inside a copy of our real product, in minutes.",
 };

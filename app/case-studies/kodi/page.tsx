@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { KodiCaseStudy } from "./kodi-case-study";
 
 export const metadata: Metadata = {
-  title: "Page-aware Kodi: teaching an AI assistant to use the product like a person",
+  title: "Teaching AI when not to click: Page-aware Kodi",
   description:
     "Six reusable interaction patterns and one autonomy rule that let Balto’s AI assistant operate any product page like a person.",
 };

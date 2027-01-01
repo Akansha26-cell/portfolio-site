@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { SplitHeadline } from "@/components/split-headline";
+import { SurpriseCard } from "@/components/surprise-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -10,7 +10,7 @@ const work = [
   {
     href: "/case-studies/ai-ready-design-system",
     label: "Blog",
-    title: "AI-Ready Design System",
+    title: "Designing for a user who isn’t human",
     // Max 15 words.
     intro:
       "A step-by-step playbook for a design system that AI tools can actually build with.",
@@ -21,10 +21,10 @@ const work = [
   {
     href: "/case-studies/tiger",
     label: "Case study",
-    title: "Tiger MCP",
+    title: "Giving away the best part of my job",
     // Max 15 words.
     intro:
-      "An AI tool that turns a written idea into a clickable product screen in minutes.",
+      "Tiger MCP turns a written idea into a clickable product screen in minutes.",
     icon: "/images/tiger/tiger-icon.svg",
     iconTone: "bg-amber-50 ring-amber-200",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
@@ -32,13 +32,24 @@ const work = [
   {
     href: "/case-studies/kodi",
     label: "Case study",
-    title: "Page-aware Kodi",
+    title: "Teaching AI when not to click",
     // Max 15 words.
     intro:
-      "Teaching an AI assistant to use the product like a person, on every page.",
+      "Page-aware Kodi uses the product for you, and knows when to hand back control.",
     icon: "/images/kodi/kodi-icon.svg",
     iconTone: "bg-indigo-50 ring-indigo-200",
     tags: ["AI interaction design", "Design systems", "Behavioural research"],
+  },
+  {
+    href: "/case-studies/orosoft",
+    label: "Case study",
+    title: "Designing for the day I leave",
+    // Max 15 words.
+    intro:
+      "OroSoft’s website, rebuilt from reusable sections so engineers can make new pages themselves.",
+    icon: "/images/orosoft/orosoft-icon.svg",
+    iconTone: "bg-sky-50 ring-sky-200",
+    tags: ["Website redesign", "Design systems", "Strapi CMS"],
   },
 ];
 
@@ -71,6 +82,9 @@ export default function Home() {
               between design and production with a cup of tea in my hand and my
               cats on the desk.
             </p>
+            <div className="animate-in fade-in slide-in-from-bottom-4 mt-8 duration-700">
+              <SurpriseCard />
+            </div>
           </div>
 
           <div className="animate-in fade-in zoom-in-95 duration-700">
@@ -142,7 +156,10 @@ export default function Home() {
                         </p>
                       </div>
 
-                      <ul className="flex flex-wrap gap-2" aria-label="Topics">
+                      <ul
+                        className="mt-auto flex flex-wrap gap-2"
+                        aria-label="Topics"
+                      >
                         {item.tags.map((tag) => (
                           <li key={tag}>
                             <Badge variant="outline" className="bg-white">
@@ -151,14 +168,6 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
-
-                      <span className="mt-auto inline-flex items-center gap-1.5 text-base font-medium text-indigo-600">
-                        Read {item.label.toLowerCase()}
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="size-4 transition-transform group-hover:translate-x-0.5"
-                        />
-                      </span>
                     </CardContent>
                   </Card>
                 </Link>
