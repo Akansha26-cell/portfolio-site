@@ -580,9 +580,13 @@ export function KodiCaseStudy({
                 Case Study · Page-aware Kodi
               </Badge>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-                Teaching an AI assistant to{" "}
-                <span className="text-indigo-600">use the product like a person</span>
+                Teaching AI{" "}
+                <span className="text-indigo-600">when not to click</span>
               </h1>
+              <p className="mt-4 text-lg leading-relaxed text-balance text-slate-600">
+                How Kodi, Balto’s AI assistant, learned to use the product like a
+                person, and when to hand back control.
+              </p>
               <p className="mt-4 text-base font-medium text-slate-500">Akansha Dubey</p>
             </motion.div>
 

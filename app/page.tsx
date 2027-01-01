@@ -10,7 +10,7 @@ const work = [
   {
     href: "/case-studies/ai-ready-design-system",
     label: "Blog",
-    title: "AI-Ready Design System",
+    title: "Designing for a user who isn’t human",
     // Max 15 words.
     intro:
       "A step-by-step playbook for a design system that AI tools can actually build with.",
@@ -21,10 +21,10 @@ const work = [
   {
     href: "/case-studies/tiger",
     label: "Case study",
-    title: "Tiger MCP",
+    title: "Giving away the best part of my job",
     // Max 15 words.
     intro:
-      "An AI tool that turns a written idea into a clickable product screen in minutes.",
+      "Tiger MCP turns a written idea into a clickable product screen in minutes.",
     icon: "/images/tiger/tiger-icon.svg",
     iconTone: "bg-amber-50 ring-amber-200",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
@@ -32,10 +32,10 @@ const work = [
   {
     href: "/case-studies/kodi",
     label: "Case study",
-    title: "Page-aware Kodi",
+    title: "Teaching AI when not to click",
     // Max 15 words.
     intro:
-      "Teaching an AI assistant to use the product like a person, on every page.",
+      "Page-aware Kodi uses the product for you, and knows when to hand back control.",
     icon: "/images/kodi/kodi-icon.svg",
     iconTone: "bg-indigo-50 ring-indigo-200",
     tags: ["AI interaction design", "Design systems", "Behavioural research"],

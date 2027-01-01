@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { blocks, title, type Block } from "./content";
 
 export const metadata: Metadata = {
-  title: "How I built an AI-ready design system at Balto",
+  title: "Designing for a user who isn’t human: an AI-ready design system",
   description:
     "A step-by-step playbook for making a design system that AI tools can read, and using it to power Tiger MCP, Balto’s AI prototyping tool.",
 };
@@ -196,9 +196,12 @@ export default function AiReadyDesignSystemPage() {
           Back to home
         </Link>
 
-        <h1 className="mt-10 mb-9 text-4xl font-bold tracking-tight text-pretty text-slate-900 md:text-5xl">
+        <h1 className="mt-10 text-4xl font-bold tracking-tight text-balance text-slate-900 md:text-5xl">
           {title.lead} <span className="text-indigo-600">{title.accent}</span>
         </h1>
+        <p className="mt-4 mb-9 text-lg leading-relaxed text-slate-600">
+          {title.subtitle}
+        </p>
 
         {blocks.map((block, index) => (
           <ArticleBlock key={index} block={block} />

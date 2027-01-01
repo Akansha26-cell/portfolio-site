@@ -15,8 +15,9 @@ export type Block =
   | { type: "tools" };
 
 export const title = {
-  lead: "AI Design Tools Are Great at the First Draft—Not the Final One.",
-  accent: "Here's How I Built an AI-Ready Design System at Balto.",
+  lead: "Designing for a user",
+  accent: "who isn’t human",
+  subtitle: "How I built an AI-ready design system at Balto",
 };
 
 export const blocks: Block[] = [

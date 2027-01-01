@@ -566,10 +566,8 @@ export function TigerCaseStudy({
                   Case Study · Tiger MCP
                 </Badge>
                 <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-                  Tiger MCP: from a sentence to a{" "}
-                  <span className="text-indigo-600">
-                    clickable product screen
-                  </span>
+                  Giving away the{" "}
+                  <span className="text-indigo-600">best part of my job</span>
                 </h1>
                 <p className="mt-4 text-base font-medium text-slate-500">
                   Akansha Dubey
