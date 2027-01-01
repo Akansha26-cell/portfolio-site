@@ -7,12 +7,23 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const work = [
   {
+    href: "/case-studies/ai-ready-design-system",
+    title: "AI-Ready Design System",
+    // Max 15 words.
+    intro:
+      "A step-by-step playbook for a design system that AI tools can actually build with.",
+    icon: "/images/ai-ready-design-system/icon.svg",
+    iconTone: "bg-emerald-50 ring-emerald-200",
+    tags: ["Design systems", "Storybook & MCP", "AI prototyping"],
+  },
+  {
     href: "/case-studies/tiger",
     title: "Tiger MCP",
     // Max 15 words.
     intro:
       "An AI tool that turns a written idea into a clickable product screen in minutes.",
     icon: "/images/tiger/tiger-icon.svg",
+    iconTone: "bg-amber-50 ring-amber-200",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
   },
 ];
@@ -83,7 +94,9 @@ export default function Home() {
                   <Card className="h-full bg-white transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-indigo-200">
                     <CardContent className="flex h-full flex-col gap-5 py-2">
                       <div className="flex items-center justify-between gap-4">
-                        <span className="flex size-14 items-center justify-center rounded-xl bg-amber-50 ring-1 ring-amber-200">
+                        <span
+                          className={`flex size-14 items-center justify-center rounded-xl ring-1 ${item.iconTone}`}
+                        >
                           <Image
                             src={item.icon}
                             width={128}
