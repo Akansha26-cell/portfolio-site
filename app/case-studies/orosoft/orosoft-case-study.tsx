@@ -7,12 +7,10 @@ import { MotionConfig, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   CalendarDays,
   Check,
   Component,
   ListChecks,
-  MessageSquare,
   MonitorSmartphone,
   Plus,
   Quote,
@@ -23,15 +21,18 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { testimonials } from "./testimonials";
-
-const FIGMA_URL =
-  "https://www.figma.com/design/cbfTI4wbLU0Xv2uBytrjDH/OroSoft-2.0?node-id=111-1951";
 
 /* ------------------------------------------------------------------ */
 /* Design tokens (from .tiger/DESIGN_SYSTEM.md)                         */
@@ -85,11 +86,53 @@ const steps: { icon: LucideIcon; title: string; body: string }[] = [
   },
 ];
 
-const requests = [
-  "Add a table of contents to long blog articles.",
-  "Fill the timeline bar as the visitor scrolls, on mobile too.",
-  "Give carousel images a smoother transition when someone clicks next.",
+const comments: { text: string; mine?: boolean; place: string }[] = [
+  {
+    text: "Add a table of contents to long blog articles.",
+    place: "self-start sm:ml-4",
+  },
+  {
+    text: "Fill the timeline bar as the visitor scrolls, on mobile too.",
+    place: "self-end sm:mr-2",
+  },
+  {
+    text: "Should we keep these photos greyscale, or in color?",
+    mine: true,
+    place: "self-start sm:ml-20 lg:ml-28",
+  },
+  {
+    text: "Give carousel images a smoother transition when someone clicks next.",
+    place: "self-start",
+  },
+  {
+    text: "Zoom in slightly on the images on hover.",
+    place: "self-end sm:mr-12",
+  },
 ];
+
+const ruleNotes = [
+  "Every card in a row takes the height of the tallest one. Same on tablet and mobile.",
+  "Keep the title column fixed and let the cards scroll past it.",
+  "Every title gets a URL field. If it’s empty, the title isn’t clickable.",
+  "Use a GIF as the video thumbnail. Load the full video only when someone presses play.",
+];
+
+const servicePhotos = [
+  {
+    name: "Custom services",
+    src: "/images/orosoft/photo-services.webp",
+    alt: "Person typing on a laptop beside printed charts",
+  },
+  {
+    name: "Cloud hosting",
+    src: "/images/orosoft/photo-hosting.webp",
+    alt: "Corridor between server racks",
+  },
+];
+
+const milestones = ["First milestone", "Second milestone", "Third milestone", "Fourth milestone", "Fifth milestone"];
+
+const sampleFaqs = ["First sample question", "Second sample question", "Third sample question"];
 
 type SectionImage = { id: string; name: string; width: number; height: number };
 
@@ -551,6 +594,174 @@ function AutoLayoutDemo() {
   );
 }
 
+function StickyNote({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p
+      className={`rounded-sm bg-amber-200 p-4 text-base leading-relaxed text-slate-900 shadow-md shadow-slate-900/10 ${className}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+function PhotoHoverDemo() {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      {servicePhotos.map((photo) => (
+        <div
+          key={photo.name}
+          tabIndex={0}
+          role="group"
+          aria-label={`${photo.name} card`}
+          className="group/photo overflow-hidden rounded-lg border border-slate-200 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <Image
+            src={photo.src}
+            width={313}
+            height={127}
+            alt={photo.alt}
+            className="h-32 w-full object-cover grayscale transition duration-500 group-hover/photo:grayscale-0 group-focus/photo:grayscale-0"
+          />
+          <div className="relative bg-white p-4">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-br from-indigo-900 to-indigo-600 opacity-0 transition-opacity duration-500 group-hover/photo:opacity-100 group-focus/photo:opacity-100"
+            />
+            <p className="relative text-base font-medium text-slate-900 transition-colors duration-500 group-hover/photo:text-white group-focus/photo:text-white">
+              {photo.name}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ProgressDemo() {
+  const [progress, setProgress] = React.useState(0);
+
+  return (
+    <div className="flex h-48 gap-5">
+      <div
+        aria-hidden="true"
+        className="relative w-1.5 shrink-0 overflow-hidden rounded-full bg-slate-200"
+      >
+        <div
+          className="absolute inset-0 origin-top rounded-full bg-indigo-600"
+          style={{ transform: `scaleY(${progress})` }}
+        />
+      </div>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Sample timeline"
+        onScroll={(event) => {
+          const { scrollTop, scrollHeight, clientHeight } = event.currentTarget;
+          setProgress(Math.min(1, scrollTop / (scrollHeight - clientHeight)));
+        }}
+        className="flex-1 space-y-4 overflow-y-auto rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+      >
+        {milestones.map((milestone) => (
+          <div key={milestone} className="rounded-lg bg-slate-50 p-5">
+            <p className="text-base font-medium text-slate-900">{milestone}</p>
+            <span aria-hidden="true" className="mt-3 block h-2 w-4/5 rounded-full bg-slate-200" />
+            <span aria-hidden="true" className="mt-2 block h-2 w-3/5 rounded-full bg-slate-200" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TabImageDemo() {
+  const [active, setActive] = React.useState(0);
+
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Service">
+        {servicePhotos.map((photo, index) => (
+          <Button
+            key={photo.name}
+            variant="outline"
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+            className={`h-11 px-3 text-base ${active === index ? "border-indigo-500 bg-indigo-50 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-700" : "text-slate-600"}`}
+          >
+            {photo.name}
+          </Button>
+        ))}
+      </div>
+      <div className="relative mt-4 h-36 overflow-hidden rounded-lg bg-slate-100">
+        {servicePhotos.map((photo, index) => (
+          <Image
+            key={photo.name}
+            src={photo.src}
+            fill
+            sizes="(min-width: 768px) 460px, 100vw"
+            alt={photo.alt}
+            aria-hidden={active !== index}
+            className={`object-cover transition-opacity duration-700 ease-in-out ${active === index ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqDemo() {
+  return (
+    <Accordion defaultValue={[sampleFaqs[0]]}>
+      {sampleFaqs.map((question) => (
+        <AccordionItem key={question} value={question}>
+          <AccordionTrigger className="text-base">{question}</AccordionTrigger>
+          <AccordionContent className="pr-10 text-base leading-relaxed text-slate-600">
+            The answer stops where the question does, so it never runs under the
+            arrow.
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  );
+}
+
+const behaviorNotes: {
+  note: string;
+  tilt: string;
+  hint: string;
+  demo: React.ReactNode;
+}[] = [
+  {
+    note: "On hover, two things happen. The photo goes from greyscale to color, and the text side goes from white to our violet gradient.",
+    tilt: "-rotate-1",
+    hint: "Hover or tap a card.",
+    demo: <PhotoHoverDemo />,
+  },
+  {
+    note: "This progress bar fills as you scroll. Do it on all three: desktop, tablet and mobile.",
+    tilt: "rotate-1",
+    hint: "Scroll the list.",
+    demo: <ProgressDemo />,
+  },
+  {
+    note: "The image changes when the tab changes. Let’s keep that transition smooth.",
+    tilt: "rotate-1",
+    hint: "Switch between the two.",
+    demo: <TabImageDemo />,
+  },
+  {
+    note: "Clicking a row opens its answer. Keep the answer text as wide as the question.",
+    tilt: "-rotate-1",
+    hint: "Open a question.",
+    demo: <FaqDemo />,
+  },
+];
+
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
@@ -600,21 +811,6 @@ export function OrosoftCaseStudy() {
                   had a second job: leave them able to build good pages without
                   me.
                 </p>
-                <Button
-                  nativeButton={false}
-                  render={
-                    <a
-                      href={FIGMA_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                  className="mt-8 h-11 bg-indigo-600 px-4 text-white hover:bg-indigo-700"
-                >
-                  Open the Figma file
-                  <ArrowUpRight aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </Button>
               </motion.div>
 
               <PageBuilder />
@@ -706,9 +902,10 @@ export function OrosoftCaseStudy() {
             <div>
               <Prose>
                 <p>
-                  I kept a page called “messy playground” where engineers and
-                  stakeholders could watch the work and push back early. It held
-                  eight hero directions, plus color and font studies.
+                  “Messy playground” was a page in the Figma file that held all
+                  the ongoing design frames. Engineers and stakeholders could
+                  open it, watch the work and push back early. It included eight
+                  hero directions, plus color and font studies.
                 </p>
               </Prose>
               <p className="mt-8 text-6xl font-bold tracking-tight text-indigo-600 md:text-7xl">
@@ -719,26 +916,23 @@ export function OrosoftCaseStudy() {
               </p>
             </div>
             <figure>
-              <ul className="space-y-4">
-                {requests.map((request, index) => (
-                  <motion.li key={request} {...reveal(index * 0.08)}>
-                    <Card className="bg-white">
-                      <CardContent className="flex items-center gap-4">
-                        <span
-                          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${indigoChip}`}
-                        >
-                          <MessageSquare aria-hidden="true" className="size-5" />
-                        </span>
-                        <p className="text-base leading-relaxed text-slate-700">
-                          {request}
-                        </p>
-                      </CardContent>
-                    </Card>
+              <ul className="flex flex-col gap-4 sm:gap-3">
+                {comments.map((comment, index) => (
+                  <motion.li
+                    key={comment.text}
+                    {...reveal(index * 0.08)}
+                    className={`max-w-72 px-5 py-4 text-base leading-relaxed shadow-sm ${comment.place} ${
+                      comment.mine
+                        ? "rounded-3xl rounded-br-md bg-indigo-600 text-white"
+                        : "rounded-3xl rounded-bl-md bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {comment.text}
                   </motion.li>
                 ))}
               </ul>
-              <figcaption className="mt-3 text-sm text-slate-500">
-                Requests from the file, paraphrased.
+              <figcaption className="mt-5 text-sm text-slate-500">
+                Comments from the file, paraphrased. The purple one is mine.
               </figcaption>
             </figure>
           </div>
@@ -934,13 +1128,66 @@ export function OrosoftCaseStudy() {
           </div>
         </Section>
 
+        {/* Documentation */}
+        <Section
+          id="documentation"
+          eyebrow="Documentation"
+          title="I wrote down what a still frame can’t show"
+          className="bg-slate-50"
+        >
+          <Prose>
+            <p>
+              A design frame doesn’t say what happens on hover, on scroll or on
+              click. So I left notes for the engineers in the Figma file, right
+              next to the section each one was about. Here are four of them,
+              with the behavior they describe.
+            </p>
+          </Prose>
+          <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {behaviorNotes.map((item, index) => (
+              <motion.li
+                key={item.note}
+                {...reveal((index % 2) * 0.08)}
+                className="flex min-w-0 flex-col"
+              >
+                <StickyNote className={`relative z-10 mx-4 -mb-5 ${item.tilt}`}>
+                  {item.note}
+                </StickyNote>
+                <div className="flex flex-1 flex-col rounded-xl border border-slate-200 bg-white p-4 pt-11 shadow-sm sm:p-6 sm:pt-12">
+                  {item.demo}
+                  <p className="mt-auto pt-4 text-base text-slate-500">
+                    {item.hint}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+
+          <h3 className="mt-16 text-xl font-semibold tracking-tight text-slate-900">
+            Other notes covered layout, content and loading
+          </h3>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ruleNotes.map((note, index) => (
+              <motion.li key={note} {...reveal(index * 0.06)} className="flex">
+                <StickyNote
+                  className={`w-full ${index % 2 ? "rotate-1" : "-rotate-1"}`}
+                >
+                  {note}
+                </StickyNote>
+              </motion.li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-slate-500">
+            Notes paraphrased from the file. Demos rebuilt for this page.
+          </p>
+        </Section>
+
         {/* Testimonials: hidden if testimonials.ts is empty */}
         {testimonials.length > 0 ? (
           <Section
             id="testimonials"
             eyebrow="Testimonials"
             title="What the team at OroSoft says"
-            className="bg-slate-50"
           >
             <ul className="grid gap-6 md:grid-cols-2">
               {testimonials.map((item, index) => (
