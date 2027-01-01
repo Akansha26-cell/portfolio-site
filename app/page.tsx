@@ -26,6 +26,16 @@ const work = [
     iconTone: "bg-amber-50 ring-amber-200",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
   },
+  {
+    href: "/case-studies/kodi",
+    title: "Page-aware Kodi",
+    // Max 15 words.
+    intro:
+      "Teaching an AI assistant to use the product like a person, on every page.",
+    icon: "/images/kodi/kodi-icon.svg",
+    iconTone: "bg-indigo-50 ring-indigo-200",
+    tags: ["AI interaction design", "Design systems", "Behavioural research"],
+  },
 ];
 
 export default function Home() {
