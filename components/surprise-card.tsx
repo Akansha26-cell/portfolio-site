@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { Mail, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -61,12 +61,14 @@ export function SurpriseCard() {
         render={
           <Button
             // Same yellow as the background of the hero caricature.
-            className="h-11 gap-2 bg-[#e9a222] px-4 text-base text-amber-950 hover:bg-[#dc9514]"
+            className="h-11 cursor-pointer gap-2 bg-[#e9a222] px-4 text-base font-semibold text-white hover:bg-[#dc9514] active:scale-[0.97] motion-reduce:active:scale-100"
           />
         }
       >
-        <Mail aria-hidden="true" />
-        Open a lil surprise for you
+        <span aria-hidden="true" className="text-lg leading-none">
+          💝
+        </span>
+        A Surprise For You
       </DialogPrimitive.Trigger>
 
       <DialogPrimitive.Portal>
@@ -89,7 +91,7 @@ export function SurpriseCard() {
             render={
               <Button
                 variant="ghost"
-                className="absolute top-4 right-4 size-11 rounded-full text-stone-600 hover:bg-amber-100 hover:text-stone-900"
+                className="absolute top-4 right-4 size-11 cursor-pointer rounded-full text-stone-600 hover:bg-amber-100 hover:text-stone-900"
               />
             }
           >
