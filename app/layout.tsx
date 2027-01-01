@@ -8,6 +8,7 @@ import "./globals.css";
 // Roboto is a variable font, so no weight list is needed.
 const roboto = Roboto({
   variable: "--font-roboto",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 

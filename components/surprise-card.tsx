@@ -60,12 +60,12 @@ export function SurpriseCard() {
       <DialogPrimitive.Trigger
         render={
           <Button
-            variant="outline"
-            className="h-11 gap-2 border-amber-200 bg-white/70 px-4 text-base text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-slate-900 aria-expanded:bg-amber-50"
+            // Same yellow as the background of the hero caricature.
+            className="h-11 gap-2 bg-[#e9a222] px-4 text-base text-amber-950 hover:bg-[#dc9514]"
           />
         }
       >
-        <Mail aria-hidden="true" className="text-amber-600" />
+        <Mail aria-hidden="true" />
         Open a lil surprise for you
       </DialogPrimitive.Trigger>
 
@@ -77,7 +77,7 @@ export function SurpriseCard() {
             <DialogPrimitive.Title className="text-xs font-medium tracking-[0.2em] text-stone-900/65 uppercase">
               A small reminder for you
             </DialogPrimitive.Title>
-            <DialogPrimitive.Description className="text-[1.75rem] leading-[1.15] font-bold tracking-tight text-balance text-amber-950 sm:text-[2.5rem]">
+            <DialogPrimitive.Description className="text-[1.75rem] leading-[1.15] font-bold tracking-tight italic text-balance text-amber-950 sm:text-[2.5rem]">
               {quoteIndex === null ? null : QUOTES[quoteIndex]}
             </DialogPrimitive.Description>
             <p className="text-sm text-balance text-stone-900/65">
