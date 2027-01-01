@@ -26,7 +26,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { testimonials } from "./testimonials";
@@ -935,7 +934,7 @@ export function OrosoftCaseStudy() {
           </div>
         </Section>
 
-        {/* Testimonials: hidden until testimonials.ts has approved quotes */}
+        {/* Testimonials: hidden if testimonials.ts is empty */}
         {testimonials.length > 0 ? (
           <Section
             id="testimonials"
@@ -968,9 +967,8 @@ export function OrosoftCaseStudy() {
           </Section>
         ) : null}
 
-        <div className="mx-auto max-w-6xl px-6 pb-16">
-          <Separator className="bg-slate-200" />
-          <div className="mt-8 flex justify-end">
+        <div className="border-t border-slate-200">
+          <div className="mx-auto flex max-w-6xl justify-end px-6 py-8">
             <Button
               variant="outline"
               nativeButton={false}
