@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 const work = [
   {
     href: "/case-studies/ai-ready-design-system",
+    label: "Blog",
     title: "AI-Ready Design System",
     // Max 15 words.
     intro:
@@ -18,6 +19,7 @@ const work = [
   },
   {
     href: "/case-studies/tiger",
+    label: "Case study",
     title: "Tiger MCP",
     // Max 15 words.
     intro:
@@ -28,6 +30,7 @@ const work = [
   },
   {
     href: "/case-studies/kodi",
+    label: "Case study",
     title: "Page-aware Kodi",
     // Max 15 words.
     intro:
@@ -120,7 +123,7 @@ export default function Home() {
                           variant="outline"
                           className="border-amber-200 bg-amber-50 text-amber-800"
                         >
-                          Case study
+                          {item.label}
                         </Badge>
                       </div>
 
@@ -144,7 +147,7 @@ export default function Home() {
                       </ul>
 
                       <span className="mt-auto inline-flex items-center gap-1.5 text-base font-medium text-indigo-600">
-                        Read case study
+                        Read {item.label.toLowerCase()}
                         <ArrowRight
                           aria-hidden="true"
                           className="size-4 transition-transform group-hover:translate-x-0.5"
