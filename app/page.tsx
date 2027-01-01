@@ -13,7 +13,18 @@ const work = [
     intro:
       "An AI tool that turns a written idea into a clickable product screen in minutes.",
     icon: "/images/tiger/tiger-icon.svg",
+    iconTone: "bg-amber-50 ring-amber-200",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
+  },
+  {
+    href: "/case-studies/kodi",
+    title: "Page-aware Kodi",
+    // Max 15 words.
+    intro:
+      "Teaching an AI assistant to use the product like a person, on every page.",
+    icon: "/images/kodi/kodi-icon.svg",
+    iconTone: "bg-indigo-50 ring-indigo-200",
+    tags: ["AI interaction design", "Design systems", "Behavioural research"],
   },
 ];
 
@@ -83,7 +94,9 @@ export default function Home() {
                   <Card className="h-full bg-white transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-indigo-200">
                     <CardContent className="flex h-full flex-col gap-5 py-2">
                       <div className="flex items-center justify-between gap-4">
-                        <span className="flex size-14 items-center justify-center rounded-xl bg-amber-50 ring-1 ring-amber-200">
+                        <span
+                          className={`flex size-14 items-center justify-center rounded-xl ring-1 ${item.iconTone}`}
+                        >
                           <Image
                             src={item.icon}
                             width={128}
