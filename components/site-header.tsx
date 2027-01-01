@@ -38,7 +38,7 @@ export function SiteHeader() {
             )}
           >
             Open Resume
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowUpRight aria-hidden="true" className="max-[389px]:hidden" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
@@ -51,7 +51,7 @@ export function SiteHeader() {
             )}
           >
             LinkedIn
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowUpRight aria-hidden="true" className="max-[389px]:hidden" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
