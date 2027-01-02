@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SplitHeadline } from "@/components/split-headline";
 import { SurpriseCard } from "@/components/surprise-card";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { WorkCardVideo } from "@/components/work-card-video";
 
 const work: {
   href: string;
@@ -13,9 +13,12 @@ const work: {
   label?: string;
   title: string;
   intro: string;
-  icon: string;
-  iconTone: string;
-  iconSize?: string;
+  /** Card image. With a video, it shows until the clip starts. */
+  image: string;
+  /** Alt text for cards without a video. */
+  imageAlt?: string;
+  /** Short silent clip, looped while the card is on screen. */
+  video?: string;
   tags: string[];
 }[] = [
   {
@@ -26,8 +29,9 @@ const work: {
     // Max 15 words.
     intro:
       "A step-by-step playbook for a design system that AI tools can actually build with.",
-    icon: "/images/ai-ready-design-system/icon.svg",
-    iconTone: "bg-emerald-50 ring-emerald-200",
+    image: "/images/work/ai-ready-design-system.webp",
+    imageAlt:
+      "A card component with its six parts numbered, above the tools used: Figma, Storybook, MCP, Claude and Fullstory",
     tags: ["Design systems", "Storybook & MCP", "AI prototyping"],
   },
   {
@@ -37,8 +41,8 @@ const work: {
     // Max 15 words.
     intro:
       "Tiger MCP turns a written idea into a clickable product screen in minutes.",
-    icon: "/images/tiger/tiger-icon.svg",
-    iconTone: "bg-amber-50 ring-amber-200",
+    image: "/images/work/tiger.jpg",
+    video: "/videos/work/tiger.mp4",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
   },
   {
@@ -48,8 +52,8 @@ const work: {
     // Max 15 words.
     intro:
       "Page-aware Kodi uses the product for you, and knows when to hand back control.",
-    icon: "/images/kodi/kodi-icon.svg",
-    iconTone: "bg-indigo-50 ring-indigo-200",
+    image: "/images/work/kodi.jpg",
+    video: "/videos/work/kodi.mp4",
     tags: ["AI interaction design", "Design systems", "Behavioural research"],
   },
   {
@@ -59,10 +63,8 @@ const work: {
     // Max 15 words.
     intro:
       "A PDF reader that scrolls by itself, redesigned for anyone whose hands are busy.",
-    icon: "/images/pdf-reader/app-icon.png",
-    // The app icon has its own background, so it fills the tile.
-    iconTone: "overflow-hidden ring-slate-200",
-    iconSize: "size-full",
+    image: "/images/work/pdf-reader.jpg",
+    video: "/videos/work/pdf-reader.mp4",
     tags: ["Mobile app", "Interaction design", "Design systems"],
   },
   {
@@ -72,8 +74,8 @@ const work: {
     // Max 15 words.
     intro:
       "OroSoft’s website, rebuilt from reusable sections so engineers can make new pages themselves.",
-    icon: "/images/orosoft/orosoft-icon.svg",
-    iconTone: "bg-sky-50 ring-sky-200",
+    image: "/images/work/orosoft.webp",
+    imageAlt: "The redesigned OroSoft website on desktop and phone",
     tags: ["Website redesign", "Design systems", "Strapi CMS"],
   },
 ];
@@ -142,58 +144,68 @@ export default function Home() {
             Recent Work
           </h2>
 
-          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
             {work.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-                >
-                  <Card className="h-full bg-white transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-indigo-200">
-                    <CardContent className="flex h-full flex-col gap-5 py-2">
-                      <div className="flex items-center justify-between gap-4">
-                        <span
-                          className={`flex size-14 items-center justify-center rounded-xl ring-1 ${item.iconTone}`}
-                        >
-                          <Image
-                            src={item.icon}
-                            width={128}
-                            height={128}
-                            alt=""
-                            unoptimized
-                            className={item.iconSize ?? "size-10"}
-                          />
-                        </span>
-                        <p className="text-base text-slate-500">
-                          {item.label ? `${item.label} · ` : null}
-                          <span className="tabular-nums">{item.year}</span>
-                        </p>
-                      </div>
+              <li
+                key={item.href}
+                className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-3 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/5"
+              >
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-100">
+                  {item.video ? (
+                    <WorkCardVideo
+                      src={item.video}
+                      poster={item.image}
+                      title={item.title}
+                    />
+                  ) : (
+                    <Image
+                      src={item.image}
+                      width={1600}
+                      height={900}
+                      alt={item.imageAlt ?? ""}
+                      sizes="(min-width: 1152px) 510px, (min-width: 768px) 50vw, 100vw"
+                      className="size-full object-cover"
+                    />
+                  )}
+                </div>
 
-                      <div>
-                        <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
-                          {item.title}
-                        </h3>
-                        <p className="mt-2 text-base leading-relaxed text-slate-600">
-                          {item.intro}
-                        </p>
-                      </div>
+                <div className="flex flex-1 flex-col px-3 pt-6 pb-3">
+                  <h3 className="text-2xl font-bold tracking-tight text-balance text-slate-900 lg:text-3xl">
+                    {/* The link covers the whole card. */}
+                    <Link
+                      href={item.href}
+                      className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-indigo-500 focus-visible:after:ring-offset-2"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 mb-6 text-lg leading-relaxed text-slate-600">
+                    {item.intro}
+                  </p>
 
-                      <ul
-                        className="mt-auto flex flex-wrap gap-2"
-                        aria-label="Topics"
-                      >
-                        {item.tags.map((tag) => (
-                          <li key={tag}>
-                            <Badge variant="outline" className="bg-white">
-                              {tag}
-                            </Badge>
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                </Link>
+                  {/* One wrapping row, so the year always follows the last pill. */}
+                  <ul
+                    className="mt-auto flex flex-wrap items-center gap-2"
+                    aria-label="Topics and year"
+                  >
+                    {item.tags.map((tag) => (
+                      <li key={tag}>
+                        <Badge variant="outline" className="bg-white">
+                          {tag}
+                        </Badge>
+                      </li>
+                    ))}
+                    <li className="ml-1 flex items-center gap-3 text-base whitespace-nowrap text-slate-500">
+                      <span aria-hidden="true" className="text-slate-300">
+                        |
+                      </span>
+                      <span>
+                        {item.label ? `${item.label} · ` : null}
+                        {item.year}
+                      </span>
+                    </li>
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
