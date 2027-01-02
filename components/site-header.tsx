@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "cn";
 import { ArrowUpRight } from "lucide-react";
 
+import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
 
 export const RESUME_URL =
@@ -15,12 +16,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-md text-base font-semibold whitespace-nowrap tracking-tight text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="flex shrink-0 items-center gap-2.5 rounded-md text-base font-semibold whitespace-nowrap tracking-tight text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          <span
-            aria-hidden="true"
-            className="size-2.5 rounded-full bg-amber-500"
-          />
+          <Logo className="size-8" />
           Akansha Dubey
         </Link>
 
