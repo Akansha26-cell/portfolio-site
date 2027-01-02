@@ -20,7 +20,7 @@ const work: {
 }[] = [
   {
     href: "/case-studies/ai-ready-design-system",
-    year: "2027",
+    year: "2026",
     label: "Blog",
     title: "Designing for a user who isn’t human",
     // Max 15 words.
