@@ -14,7 +14,8 @@ Modern, high-craft SaaS / Design Engineer portfolio (inspired by Linear, Vercel,
 
 ## Color Palette & Semantics
 - **Neutral Base:** Clean slate scale (`slate-50` / `white` surfaces, `slate-200` borders, `slate-900` headings, `slate-600` body). Dark slate (`slate-950`) for hero media containers and code blocks.
-- **Primary Brand Accent:** Electric Indigo (`indigo-600` / `#4F46E5`) for active states, primary buttons, and key highlights.
+- **Primary Buttons:** Near-black with near-white text, from the `--primary` and `--primary-foreground` tokens in `app/globals.css`. Use the default `Button` variant as is; do not override its background with indigo.
+- **Brand Accent:** Electric Indigo (`indigo-600` / `#4F46E5`) for active states, icons, link hovers, focus rings, and key highlights. Not for primary button backgrounds.
 - **Tiger Accent:** Warm Amber (`amber-500` / `#F59E0B`) used sparingly for Tiger badges, eyebrows, and callouts.
 - **Semantic Status Badges:**
   - Read / Safe: Emerald (`emerald-50` bg, `emerald-700` text, `emerald-200` border)
