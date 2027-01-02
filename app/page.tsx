@@ -19,6 +19,8 @@ const work: {
   imageAlt?: string;
   /** Short silent clip, looped while the card is on screen. */
   video?: string;
+  /** The full video with sound, opened from the card. */
+  fullVideo?: string;
   tags: string[];
 }[] = [
   {
@@ -43,6 +45,7 @@ const work: {
       "Tiger MCP turns a written idea into a clickable product screen in minutes.",
     image: "/images/work/tiger.jpg",
     video: "/videos/work/tiger.mp4",
+    fullVideo: "/videos/tiger-explainer.mp4",
     tags: ["AI prototyping", "Design systems", "Workflow automation"],
   },
   {
@@ -54,6 +57,7 @@ const work: {
       "Page-aware Kodi uses the product for you, and knows when to hand back control.",
     image: "/images/work/kodi.jpg",
     video: "/videos/work/kodi.mp4",
+    fullVideo: "/videos/kodi-explainer.mp4",
     tags: ["AI interaction design", "Design systems", "Behavioural research"],
   },
   {
@@ -65,6 +69,7 @@ const work: {
       "A PDF reader that scrolls by itself, redesigned for anyone whose hands are busy.",
     image: "/images/work/pdf-reader.jpg",
     video: "/videos/work/pdf-reader.mp4",
+    fullVideo: "/videos/pdf-reader-demo.mp4",
     tags: ["Mobile app", "Interaction design", "Design systems"],
   },
   {
@@ -151,11 +156,13 @@ export default function Home() {
                 className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-3 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/5"
               >
                 <div className="relative aspect-video overflow-hidden rounded-xl bg-slate-100">
-                  {item.video ? (
+                  {item.video && item.fullVideo ? (
                     <WorkCardVideo
                       src={item.video}
+                      fullSrc={item.fullVideo}
                       poster={item.image}
                       title={item.title}
+                      href={item.href}
                     />
                   ) : (
                     <Image
