@@ -61,7 +61,7 @@ export function SurpriseCard() {
         render={
           <Button
             // Same yellow as the background of the hero caricature.
-            className="h-11 cursor-pointer gap-2 bg-[#e9a222] px-4 text-base font-semibold text-white hover:bg-[#dc9514] active:scale-[0.97] motion-reduce:active:scale-100"
+            className="h-11 cursor-pointer gap-2 bg-[#e9a222] px-4 text-base font-semibold text-black hover:bg-[#dc9514] active:scale-[0.97] motion-reduce:active:scale-100"
           />
         }
       >

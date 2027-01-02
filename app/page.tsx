@@ -6,9 +6,21 @@ import { SurpriseCard } from "@/components/surprise-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-const work = [
+const work: {
+  href: string;
+  year: string;
+  /** Only for pieces that aren’t case studies. */
+  label?: string;
+  title: string;
+  intro: string;
+  icon: string;
+  iconTone: string;
+  iconSize?: string;
+  tags: string[];
+}[] = [
   {
     href: "/case-studies/ai-ready-design-system",
+    year: "2026",
     label: "Blog",
     title: "Designing for a user who isn’t human",
     // Max 15 words.
@@ -20,7 +32,7 @@ const work = [
   },
   {
     href: "/case-studies/tiger",
-    label: "Case study",
+    year: "2026",
     title: "Giving away the best part of my job",
     // Max 15 words.
     intro:
@@ -31,7 +43,7 @@ const work = [
   },
   {
     href: "/case-studies/kodi",
-    label: "Case study",
+    year: "2026",
     title: "Teaching AI when not to click",
     // Max 15 words.
     intro:
@@ -41,8 +53,21 @@ const work = [
     tags: ["AI interaction design", "Design systems", "Behavioural research"],
   },
   {
+    href: "/case-studies/pdf-reader",
+    year: "2025",
+    title: "Read novels without bringing out your hands from pockets",
+    // Max 15 words.
+    intro:
+      "A PDF reader that scrolls by itself, redesigned for anyone whose hands are busy.",
+    icon: "/images/pdf-reader/app-icon.png",
+    // The app icon has its own background, so it fills the tile.
+    iconTone: "overflow-hidden ring-slate-200",
+    iconSize: "size-full",
+    tags: ["Mobile app", "Interaction design", "Design systems"],
+  },
+  {
     href: "/case-studies/orosoft",
-    label: "Case study",
+    year: "2024",
     title: "Designing for the day I leave",
     // Max 15 words.
     intro:
@@ -136,15 +161,13 @@ export default function Home() {
                             height={128}
                             alt=""
                             unoptimized
-                            className="size-10"
+                            className={item.iconSize ?? "size-10"}
                           />
                         </span>
-                        <Badge
-                          variant="outline"
-                          className="border-amber-200 bg-amber-50 text-amber-800"
-                        >
-                          {item.label}
-                        </Badge>
+                        <p className="text-base text-slate-500">
+                          {item.label ? `${item.label} · ` : null}
+                          <span className="tabular-nums">{item.year}</span>
+                        </p>
                       </div>
 
                       <div>
